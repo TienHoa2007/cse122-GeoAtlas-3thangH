@@ -39,7 +39,7 @@ Hệ thống thiết kế và khả năng tiếp cận: cả nhóm cùng thực 
 | M1-C-05 | Thiết kế C-05: Thông báo | SV3 | 04/12/2026 |
 | M1-C-06 | Thiết kế C-06: Không có quyền | SV3 | 04/12/2026 |
 | M1-C-07 | Thiết kế C-07: Không tìm thấy | SV3 | 04/12/2026 |
-| M1-GV-06 | Thiết kế GV-06: Quản lý câu hỏi quiz (nếu được duyệt) | SV2 | 04/12/2026 |
+| M1-GV-06 | Thiết kế GV-06: Quản lý câu hỏi quiz | SV2 | 04/12/2026 |
 | M1-04 | Hoàn thiện tài liệu, đẩy lên GitHub, tạo nhánh dev | SV2 | 05/12/2026 |
 | M1-05 | Cập nhật link trên LMS, kiểm tra và nộp | SV3 | 05/12/2026 |
 
