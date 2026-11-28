@@ -28,7 +28,7 @@
 | AD-02 | Admin | admin-user-management.html | Quản lý tài khoản | Tài khoản, vai trò, lớp, vô hiệu hóa | C/R/U/D | SV3 |
 | AD-03 | Admin | admin-config.html | Cấu hình | Vùng, loại lớp bản đồ | C/R/U | SV3 |
 
-## B. Màn hình dùng chung (7, nhóm đề xuất đưa vào, cần duyệt)
+## B. Màn hình dùng chung (7)
 | Mã | Vai trò | Tệp | Màn hình | Nhiệm vụ | CRUD | Người phụ trách |
 |---|---|---|---|---|---|---|
 | C-01 | Dùng chung | login.html | Đăng nhập | Đăng nhập, điều hướng theo vai trò | R | SV3 |
