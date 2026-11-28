@@ -4,7 +4,7 @@ Hệ thống hỗ trợ giảng dạy và học tập môn Địa lý THPT.
 Học phần: Phát triển ứng dụng Web cơ bản (CSE122).
 
 ## Giới thiệu
-Giáo viên dựng học liệu trực quan. Học sinh học qua bản đồ tương tác, lớp chồng thông tin và quiz có hình ảnh. Sản phẩm là nguyên mẫu frontend, dùng dữ liệu mô phỏng (mock API / LocalStorage).
+GeoAtlas – Hệ thống hỗ trợ giảng dạy và học tập môn Địa lý giúp giáo viên dựng học liệu trực quan (bản đồ tương tác, lớp chồng khí hậu/địa hình, gallery tư liệu) và giúp học sinh tiếp thu về địa hình, khí hậu, kinh tế - xã hội một cách trực quan, sinh động qua bản đồ tương tác và quiz ôn tập. Sản phẩm tập trung phát triển frontend nhiều trang, nhiều vai trò, dữ liệu qua mock API.
 
 ## Thành viên
 | Ký hiệu | Họ tên | Phụ trách chính |
