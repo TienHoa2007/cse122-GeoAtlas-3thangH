@@ -39,7 +39,7 @@
 | C-06 | Dùng chung | 403.html | Không có quyền | Báo lỗi, quay lại | R | SV3 |
 | C-07 | Dùng chung | 404.html | Không tìm thấy | Báo lỗi, về trang chủ | R | SV3 |
 
-## C. Đề xuất bổ sung (cần giảng viên duyệt)
+## C. Đề xuất bổ sung
 | Mã | Vai trò | Tệp | Màn hình | Nhiệm vụ | CRUD | Người phụ trách |
 |---|---|---|---|---|---|---|
 | GV-06 | Giáo viên | teacher-quiz-manage.html | Quản lý câu hỏi quiz | Soạn câu hỏi, ảnh, đáp án, giải thích | C/R/U/D | SV2 |
