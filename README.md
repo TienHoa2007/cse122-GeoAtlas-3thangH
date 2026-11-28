@@ -9,9 +9,9 @@ Giáo viên dựng học liệu trực quan. Học sinh học qua bản đồ t�
 ## Thành viên
 | Ký hiệu | Họ tên | Phụ trách chính |
 |---|---|---|
-| SV1 | [Điền] | Khách, Học sinh |
-| SV2 | [Điền] | Giáo viên |
-| SV3 | [Điền] | Quản trị viên, tích hợp |
+| SV1 | Ngô Quang Hoàn | Khách, Học sinh |
+| SV2 | Trần Mạnh Hùng | Giáo viên |
+| SV3 | Nguyễn Tiến Hòa | Quản trị viên, tích hợp |
 
 ## Tài liệu
 - [Đề xuất dự án](docs/project-proposal.md)
