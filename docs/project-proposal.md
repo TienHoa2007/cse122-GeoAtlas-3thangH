@@ -4,7 +4,7 @@
 Giáo dục trung học phổ thông, giảng dạy Địa lý.
 
 ## 2. Ngữ cảnh
-Học Địa lý cần đọc hiểu bản đồ và nắm địa hình, khí hậu, vùng kinh tế. Bản đồ giấy và slide tĩnh khó thể hiện nhiều lớp thông tin cùng lúc.
+Địa lý THPT yêu cầu đọc hiểu bản đồ, nắm đặc điểm địa hình, khí hậu, các vùng kinh tế. Bản đồ giấy/slide tĩnh khó chuyển tải sự phân bố và chồng ghép nhiều lớp thông tin. Học sinh khó hình dung quan hệ giữa địa hình - khí hậu - kinh tế. Giáo viên cần bản đồ tương tác và lớp chồng thông tin để dạy trực quan và kiểm tra nhanh.
 
 ## 3. Vấn đề
 - P1: Bản đồ tĩnh khó thể hiện sự phân bố và quan hệ giữa các lớp thông tin.
