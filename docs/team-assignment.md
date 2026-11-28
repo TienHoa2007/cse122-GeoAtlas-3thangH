@@ -42,5 +42,3 @@ Hệ thống thiết kế và khả năng tiếp cận: cả nhóm cùng thực 
 | M1-GV-06 | Thiết kế GV-06: Quản lý câu hỏi quiz | SV2 | 04/12/2026 |
 | M1-04 | Hoàn thiện tài liệu, đẩy lên GitHub, tạo nhánh dev | SV2 | 05/12/2026 |
 | M1-05 | Cập nhật link trên LMS, kiểm tra và nộp | SV3 | 05/12/2026 |
-
-Số màn hình theo đề xuất này: SV1 = 8, SV2 = 5 (6 nếu thêm GV-06), SV3 = 10. Màn hình của SV2 nhiều CRUD hơn, còn 403/404 đơn giản. Mỗi màn hình được duyệt cần 1 video, nên nhóm cần cân đối trước khi chốt.
