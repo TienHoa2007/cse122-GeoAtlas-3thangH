@@ -24,6 +24,7 @@
 | GV-03 | Giáo viên | teacher-map-build.html | Dựng bản đồ/lớp | Dựng bản đồ, định nghĩa lớp chồng | C/R/U/D | SV2 |
 | GV-04 | Giáo viên | teacher-lesson-build.html | Soạn bài học | Bài học gắn bản đồ, địa danh | C/R/U/D | SV2 |
 | GV-05 | Giáo viên | teacher-assignment.html | Giao và chấm bài | Hạn nộp, chấm, phản hồi | C/R/U | SV2 |
+| GV-06 | Giáo viên | teacher-quiz-manage.html | Quản lý câu hỏi quiz | Soạn câu hỏi, ảnh, đáp án, giải thích | C/R/U/D | SV2 |
 | AD-01 | Admin | admin-dashboard.html | Dashboard Admin | Người dùng, nội dung, hoạt động, báo cáo | R | SV3 |
 | AD-02 | Admin | admin-user-management.html | Quản lý tài khoản | Tài khoản, vai trò, lớp, vô hiệu hóa | C/R/U/D | SV3 |
 | AD-03 | Admin | admin-config.html | Cấu hình | Vùng, loại lớp bản đồ | C/R/U | SV3 |
@@ -38,13 +39,6 @@
 | C-05 | Dùng chung | notifications.html | Thông báo | Xem, đánh dấu đã đọc | R/U | SV3 |
 | C-06 | Dùng chung | 403.html | Không có quyền | Báo lỗi, quay lại | R | SV3 |
 | C-07 | Dùng chung | 404.html | Không tìm thấy | Báo lỗi, về trang chủ | R | SV3 |
-
-## C. Đề xuất bổ sung
-| Mã | Vai trò | Tệp | Màn hình | Nhiệm vụ | CRUD | Người phụ trách |
-|---|---|---|---|---|---|---|
-| GV-06 | Giáo viên | teacher-quiz-manage.html | Quản lý câu hỏi quiz | Soạn câu hỏi, ảnh, đáp án, giải thích | C/R/U/D | SV2 |
-
-Lý do: đề có dữ liệu quizQuestions và học sinh làm quiz, nhưng 16 màn hình nền tảng chưa có nơi tạo câu hỏi.
 
 ## Trạng thái cần có (khi phù hợp)
 Đang tải, rỗng, thành công, lỗi, vô hiệu hóa, đang chờ, bị từ chối, hoàn thành, đã hủy/lưu trữ.
