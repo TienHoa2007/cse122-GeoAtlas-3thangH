@@ -3,9 +3,9 @@
 ## Thành viên
 | Ký hiệu | Họ tên | Mã SV | Phụ trách | Trách nhiệm chéo (đề xuất chia) |
 |---|---|---|---|---|
-| SV1 | [Điền] | [Điền] | K-01..03, SV-01..05 | Một phần giao diện chung, responsive |
-| SV2 | [Điền] | [Điền] | GV-01..05 (GV-06 nếu được duyệt) | JavaScript, dữ liệu, mock API, review PR |
-| SV3 | [Điền] | [Điền] | AD-01..03, C-01..07 | Bố cục, điều hướng, nhất quán, phát hành, QA |
+| SV1 | Ngô Quang Hoàn | 2551261029 | K-01..03, SV-01..05 | Một phần giao diện chung, responsive |
+| SV2 | Trần Mạnh Hùng | 2551261032 | GV-01..05 (GV-06 nếu được duyệt) | JavaScript, dữ liệu, mock API, review PR |
+| SV3 | Nguyễn Tiến Hòa | 2551261027 | AD-01..03, C-01..07 | Bố cục, điều hướng, nhất quán, phát hành, QA |
 
 Mọi thành viên đều làm HTML, CSS, JavaScript, Git, video OBS và phần "làm lại được".
 Hệ thống thiết kế và khả năng tiếp cận: cả nhóm cùng thực hiện.
