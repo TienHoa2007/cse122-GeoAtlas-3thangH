@@ -10,7 +10,7 @@
 Mọi thành viên đều làm HTML, CSS, JavaScript, Git, video OBS và phần "làm lại được".
 Hệ thống thiết kế và khả năng tiếp cận: cả nhóm cùng thực hiện.
 
-## Công việc Mốc 1 (chép lên Bảng công việc LMS)
+## Công việc Mốc 1
 | Mã | Công việc | Người | Hạn |
 |---|---|---|---|
 | M1-01 | Chốt đề tài trên LMS | SV3 | 29/11/2026 |
