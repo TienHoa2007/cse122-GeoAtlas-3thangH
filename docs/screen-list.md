@@ -8,10 +8,12 @@
 | Giáo viên | Dựng học liệu, giao và chấm bài |
 | Admin | Quản trị tài khoản, nội dung và cấu hình |
 
+| Ký hiệu | Họ tên | Mã SV | Phụ trách |
 |---|---|---|---|---|
 | SV1 | Ngô Quang Hoàn | 2551261029 | K-01..03, SV-01..05 |
 | SV2 | Trần Mạnh Hùng | 2551261032 | GV-01..0 |
 | SV3 | Nguyễn Tiến Hòa | 2551261027 | AD-01..03, C-01..07 |
+
 ## A. Màn hình nền tảng bắt buộc (16)
 | Mã | Vai trò | Tệp | Màn hình | Nhiệm vụ | CRUD | Người phụ trách |
 |---|---|---|---|---|---|---|
