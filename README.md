@@ -21,7 +21,7 @@ GeoAtlas – Hệ thống hỗ trợ giảng dạy và học tập môn Địa l
 - [Phân công nhóm](docs/team-assignment.md)
 - [Danh sách màn hình](docs/screen-list.md)
 - [Khai báo sử dụng AI](docs/ai-usage-report.md)
-- [Link thiết kế](design/figma-link.txt)
+- [Link thiết kế](design/canva-link.txt)
 
 ## Quy trình Git
 
