@@ -1,0 +1,1 @@
+initAppPage("users", {role:"admin"});

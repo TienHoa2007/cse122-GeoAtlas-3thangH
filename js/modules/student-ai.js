@@ -1,0 +1,1 @@
+initAppPage("ai", {role:"student"});
