@@ -1,0 +1,17 @@
+@media(max-width:980px) {
+  .hero-grid, .map-workspace, .dashboard-grid { grid-template-columns:1fr; }
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:680px) {
+  .nav-links { display:none; }
+  .hero h1 { font-size:32px; }
+  .grid { grid-template-columns:1fr; }
+  .sidebar { display:none; position:fixed; z-index:30; inset:0 auto 0 0; }
+  .sidebar.open { display:flex; }
+  .topbar { padding:0 15px; }
+  .search { width:160px; }
+  .content { padding:18px 14px; }
+  .stats { gap:10px; }
+  .mobile-menu { display:block; }
+}
