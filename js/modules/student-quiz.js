@@ -1,0 +1,1 @@
+initAppPage("practice", {role:"student"});

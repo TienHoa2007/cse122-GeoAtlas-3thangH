@@ -1,0 +1,1 @@
+initAppPage("classes", {role:"teacher"});

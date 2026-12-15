@@ -1,6 +1,6 @@
 # Đề xuất dự án: GeoAtlas
 
-## 1. Lĩnh vựcs
+## 1. Lĩnh vực
 
 Giáo dục trung học phổ thông, giảng dạy Địa lý.
 

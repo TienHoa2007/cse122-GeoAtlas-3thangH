@@ -32,7 +32,7 @@
 | GV-03 | Giáo viên | teacher-map-build.html     | Dựng bản đồ/lớp       | Dựng bản đồ, định nghĩa lớp chồng               | C/R/U/D | SV2             |
 | GV-04 | Giáo viên | teacher-lesson-build.html  | Soạn bài học          | Bài học gắn bản đồ, địa danh                    | C/R/U/D | SV2             |
 | GV-05 | Giáo viên | teacher-assignment.html    | Giao và chấm bài      | Hạn nộp, chấm, phản hồi                         | C/R/U   | SV2             |
-| GV-06 | Giáo viên | teacher-quiz-manage.html   | Quản lý câu hỏi quiz  | Soạn câu hỏi, ảnh, đáp án, giải thích           | C/R/U/D | SV2             |
+| GV-06 | Giáo viên | teacher-questions.html     | Quản lý câu hỏi quiz  | Soạn câu hỏi, đáp án, giải thích               | C/R/U/D | SV2             |
 | AD-01 | Admin     | admin-dashboard.html       | Dashboard Admin       | Người dùng, nội dung, hoạt động, báo cáo        | R       | SV3             |
 | AD-02 | Admin     | admin-user-management.html | Quản lý tài khoản     | Tài khoản, vai trò, lớp, vô hiệu hóa            | C/R/U/D | SV3             |
 | AD-03 | Admin     | admin-config.html          | Cấu hình              | Vùng, loại lớp bản đồ                           | C/R/U   | SV3             |
@@ -48,6 +48,19 @@
 | C-05 | Dùng chung | notifications.html   | Thông báo      | Xem, đánh dấu đã đọc               | R/U  | SV3             |
 | C-06 | Dùng chung | 403.html             | Không có quyền | Báo lỗi, quay lại                  | R    | SV3             |
 | C-07 | Dùng chung | 404.html             | Không tìm thấy | Báo lỗi, về trang chủ              | R    | SV3             |
+
+## C. Màn hình mở rộng đã đồng bộ (8)
+
+| Mã    | Vai trò       | Tệp                        | Màn hình              | Nhiệm vụ                                        | CRUD    |
+| ----- | ------------- | -------------------------- | --------------------- | ----------------------------------------------- | ------- |
+| K-04  | Khách         | visitor-lessons.html       | Bài học công khai     | Xem thử bài học GDPT 2018/2025                  | R       |
+| K-05  | Khách         | visitor-map.html           | Bản đồ công khai      | Xem bản đồ 34 tỉnh/thành & quả cầu 3D           | R       |
+| SV-06 | Học sinh      | student-lessons.html       | Kho bài học           | Đọc 21 chuyên đề và lưu ghi chú cá nhân         | C/R/U   |
+| SV-07 | Học sinh      | student-ai.html            | AI trợ giảng          | Hỏi đáp kiến thức Địa lí & kỹ năng biểu đồ      | R       |
+| GV-07 | Giáo viên     | teacher-classes.html       | Quản lý lớp học       | Tạo/xóa lớp, xem danh sách học sinh & điểm số   | C/R/D   |
+| GV-08 | Giáo viên     | teacher-ai.html            | AI hỗ trợ giáo viên   | Gợi ý phương pháp giảng dạy, phân tích biểu đồ  | R       |
+| AD-04 | Admin         | admin-lessons.html         | Quản lý nội dung      | Theo dõi và duyệt học liệu THPT                 | R       |
+| AD-05 | Admin         | admin-security.html        | Bảo mật & Phân quyền  | Ma trận phân quyền RBAC và nhật ký phiên        | R       |
 
 ## Trạng thái cần có (khi phù hợp)
 
