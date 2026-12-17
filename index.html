@@ -239,14 +239,14 @@
           type="password"
           placeholder="Nhập mật khẩu"
         />
-        <button class="btn" style="width: 100%" onclick="login()">
+        <button class="btn btn-block" onclick="login()">
           Vào hải trình →
         </button>
-        <p style="margin-top: 14px; text-align: center">
+        <p class="auth-switch">
           Chưa có tài khoản?
           <a
             href="javascript:void(0)"
-            style="color: var(--crimson); font-weight: 700"
+            class="auth-link"
             onclick="
               closeModal('loginModal');
               openRegister();
@@ -254,22 +254,11 @@
             >Đăng ký ngay</a
           >
         </p>
-        <details
-          style="
-            font-size: 12.5px;
-            color: var(--muted);
-            background: var(--parchment-deep);
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px dashed var(--border);
-          "
-        >
-          <summary style="cursor: pointer; font-weight: 700">
+        <details class="demo-accounts">
+          <summary>
             Tài khoản dùng thử nhanh
           </summary>
-          <div
-            style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"
-          >
+          <div class="demo-accounts-list">
             <button
               class="btn btn-outline btn-small"
               onclick="quickLogin('student', '123456')"
@@ -317,7 +306,7 @@
           <option value="student">Học sinh (Nhà thám hiểm)</option>
           <option value="teacher">Giáo viên (Thuyền trưởng)</option>
         </select>
-        <button class="btn" style="width: 100%" onclick="register()">
+        <button class="btn btn-block" onclick="register()">
           Tạo tài khoản &amp; Ra khơi
         </button>
       </div>
