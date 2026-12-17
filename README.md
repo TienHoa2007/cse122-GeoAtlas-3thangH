@@ -35,4 +35,4 @@ Hệ thống hỗ trợ giảng dạy và học tập môn Địa lý THPT.
 | :--- | :--- | :---: | :--- |
 | **Mốc 1** | Chốt đề tài, Phân tích nghiệp vụ & Thiết kế Figma/Canva | **Hoàn thành (100%)** | Đã nộp, chờ duyệt |
 | **Mốc 2** | Giao diện HTML/CSS chuẩn ngữ nghĩa, Responsive & Design System | **Đang thực hiện** | Đã chuẩn hóa CSS/Responsive (không inline CSS) và hoàn thiện HTML đa vai trò; đang tách commit trên `feature/...` để tạo PR vào `dev` |
-| **Mốc 3** | Tích hợp JS/DOM, Mock API, kiểm thử & video OBS |  | — |
+| **Mốc 3+** | Tích hợp JS/DOM, Mock API, kiểm thử & video OBS | **Sắp tới** | — |
