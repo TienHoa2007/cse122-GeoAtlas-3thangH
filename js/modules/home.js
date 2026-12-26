@@ -1,5 +1,10 @@
-/* K-01 Trang chủ khách: nếu đã đăng nhập thì đổi nút thành "Vào ứng dụng" */
+/* K-01 Trang chủ khách: hiển thị thông báo flash và đổi nút khi đã đăng nhập */
 (function(){
+  const flashMsg = safeGet("geoatlas_flash", null);
+  if(flashMsg){
+    safeSet("geoatlas_flash", null);
+    toast(flashMsg);
+  }
   const name = getSession();
   const u = users.find(x => x.username === name && x.active !== false);
   if(!u) return;
