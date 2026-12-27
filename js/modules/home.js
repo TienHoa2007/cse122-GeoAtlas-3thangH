@@ -5,6 +5,41 @@
     safeSet("geoatlas_flash", null);
     toast(flashMsg);
   }
+
+  const previewList = [
+    { icon: "🔍", title: "Xem thử bản đồ mẫu", desc: "Bản đồ mẫu cho khách xem trước khi đăng nhập.", file: "visitor-preview.html", action: "Xem thử bản đồ" },
+    { icon: "📚", title: "Bài học công khai", desc: "Danh sách bài học mở cho khách theo khối lớp 10, 11, 12.", file: "visitor-lessons.html", action: "Xem bài học" },
+    { icon: "🗺️", title: "Bản đồ 34 tỉnh/thành", desc: "Bản đồ Việt Nam và quả cầu 3D ở chế độ chỉ đọc.", file: "visitor-map.html", action: "Mở bản đồ" }
+  ];
+  const previewBox = $("guestPreviewLinks");
+  if(previewBox){
+    previewList.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const icon = document.createElement("div");
+      icon.className = "card-icon";
+      icon.textContent = item.icon;
+      card.appendChild(icon);
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      card.appendChild(title);
+
+      const desc = document.createElement("p");
+      desc.textContent = item.desc;
+      card.appendChild(desc);
+
+      const link = document.createElement("a");
+      link.className = "btn btn-outline btn-small";
+      link.href = pageUrl(item.file);
+      link.textContent = item.action;
+      card.appendChild(link);
+
+      previewBox.appendChild(card);
+    });
+  }
+
   const name = getSession();
   const u = users.find(x => x.username === name && x.active !== false);
   if(!u) return;
