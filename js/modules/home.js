@@ -40,6 +40,22 @@
     });
   }
 
+  const guestBtn = $("guestExploreBtn");
+  if (guestBtn) {
+    guestBtn.addEventListener("click", function () {
+      if (guestBtn.disabled) return;
+      guestBtn.disabled = true;
+      guestBtn.setAttribute("aria-busy", "true");
+      try {
+        loginGuest();
+      } catch (e) {
+        guestBtn.disabled = false;
+        guestBtn.removeAttribute("aria-busy");
+        toast("Không thể mở chế độ khách. Vui lòng thử lại.");
+      }
+    });
+  }
+
   const name = getSession();
   const u = users.find(x => x.username === name && x.active !== false);
   if(!u) return;
