@@ -233,27 +233,45 @@
     <!-- ỨNG DỤNG SAU ĐĂNG NHẬP -->
 
     <!-- MODAL ĐĂNG NHẬP -->
-    <div class="modal" id="loginModal">
+    <div
+      class="modal"
+      id="loginModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
       <div class="modal-box">
-        <button class="modal-close" onclick="closeModal('loginModal')">
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Đóng hộp thoại đăng nhập"
+          onclick="closeModal('loginModal')"
+        >
           ✕
         </button>
-        <h2>🧭 Mở khóa Hải đồ</h2>
+        <h2 id="loginTitle">🧭 Mở khóa Hải đồ</h2>
         <p>Đăng nhập để tiếp tục hành trình chinh phục kho báu Địa lí.</p>
-        <label class="form-label">Tên tài khoản</label>
+        <label class="form-label" for="loginUser">Tên tài khoản</label>
         <input
           class="form-control"
           id="loginUser"
+          autocomplete="username"
+          aria-describedby="loginUserErr"
           placeholder="Nhập tên tài khoản"
         />
-        <label class="form-label">Mật khẩu</label>
+        <small class="field-error" id="loginUserErr" role="alert"></small>
+        <label class="form-label" for="loginPass">Mật khẩu</label>
         <input
           class="form-control"
           id="loginPass"
           type="password"
+          autocomplete="current-password"
+          aria-describedby="loginPassErr"
           placeholder="Nhập mật khẩu"
         />
-        <button class="btn btn-block" onclick="login()">
+        <small class="field-error" id="loginPassErr" role="alert"></small>
+        <small class="field-error" id="loginErr" role="alert"></small>
+        <button type="button" class="btn btn-block" onclick="login()">
           Vào hải trình →
         </button>
         <p class="auth-switch">
@@ -274,18 +292,21 @@
           </summary>
           <div class="demo-accounts-list">
             <button
+              type="button"
               class="btn btn-outline btn-small"
               onclick="quickLogin('student', '123456')"
             >
               Học sinh (student)
             </button>
             <button
+              type="button"
               class="btn btn-outline btn-small"
               onclick="quickLogin('teacher', '123456')"
             >
               Giáo viên (teacher)
             </button>
             <button
+              type="button"
               class="btn btn-outline btn-small"
               onclick="quickLogin('admin', '123456')"
             >
@@ -297,30 +318,64 @@
     </div>
 
     <!-- MODAL ĐĂNG KÝ -->
-    <div class="modal" id="registerModal">
+    <div
+      class="modal"
+      id="registerModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="registerTitle"
+    >
       <div class="modal-box">
-        <button class="modal-close" onclick="closeModal('registerModal')">
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Đóng hộp thoại đăng ký"
+          onclick="closeModal('registerModal')"
+        >
           ✕
         </button>
-        <h2>📜 Ghi danh Thám hiểm</h2>
+        <h2 id="registerTitle">📜 Ghi danh Thám hiểm</h2>
         <p>Tạo tài khoản mới để lưu tiến độ và ghi chú cá nhân.</p>
-        <label class="form-label">Họ và tên</label>
-        <input class="form-control" id="regName" placeholder="Nguyễn Văn A" />
-        <label class="form-label">Tên tài khoản</label>
-        <input class="form-control" id="regUser" placeholder="Tên đăng nhập" />
-        <label class="form-label">Mật khẩu</label>
+        <label class="form-label" for="regName">Họ và tên</label>
+        <input
+          class="form-control"
+          id="regName"
+          autocomplete="name"
+          aria-describedby="regNameErr"
+          placeholder="Nguyễn Văn A"
+        />
+        <small class="field-error" id="regNameErr" role="alert"></small>
+        <label class="form-label" for="regUser">Tên tài khoản</label>
+        <input
+          class="form-control"
+          id="regUser"
+          autocomplete="username"
+          aria-describedby="regUserErr"
+          placeholder="Tên đăng nhập"
+        />
+        <small class="field-error" id="regUserErr" role="alert"></small>
+        <label class="form-label" for="regPass">Mật khẩu</label>
         <input
           class="form-control"
           id="regPass"
           type="password"
+          autocomplete="new-password"
+          aria-describedby="regPassErr"
           placeholder="Tối thiểu 6 ký tự"
         />
-        <label class="form-label">Vai trò</label>
-        <select class="form-control" id="regRole">
+        <small class="field-error" id="regPassErr" role="alert"></small>
+        <label class="form-label" for="regRole">Vai trò</label>
+        <select
+          class="form-control"
+          id="regRole"
+          aria-describedby="regRoleErr"
+        >
           <option value="student">Học sinh (Nhà thám hiểm)</option>
           <option value="teacher">Giáo viên (Thuyền trưởng)</option>
         </select>
-        <button class="btn btn-block" onclick="register()">
+        <small class="field-error" id="regRoleErr" role="alert"></small>
+        <small class="field-error" id="regErr" role="alert"></small>
+        <button type="button" class="btn btn-block" onclick="register()">
           Tạo tài khoản &amp; Ra khơi
         </button>
       </div>
