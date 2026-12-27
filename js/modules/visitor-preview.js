@@ -1,6 +1,25 @@
 /* K-02 Xem thử bản đồ mẫu cho khách */
 initAppPage("overview", {role:"guest"});
 
+// Chế độ chỉ đọc cho khách: chỉ xem, không ghi dữ liệu.
+window.GEOATLAS_GUEST_READ_ONLY = true;
+
+// Chặn các thao tác ghi dữ liệu khi đang ở chế độ xem thử.
+(function guardWriteActions(){
+  ["saveNote", "saveProfile"].forEach(function(name){
+    if (typeof window[name] === "function") {
+      const original = window[name];
+      window[name] = function(){
+        if (window.GEOATLAS_GUEST_READ_ONLY) {
+          if (typeof toast === "function") toast("Chế độ xem thử: cần đăng nhập để lưu dữ liệu.");
+          return;
+        }
+        return original.apply(this, arguments);
+      };
+    }
+  });
+})();
+
 // Dựng khung xem thử bản đồ mẫu (chỉ đọc, dành cho khách)
 (function buildPreviewFrame(){
   const host = document.getElementById("appContent");
@@ -10,13 +29,24 @@ initAppPage("overview", {role:"guest"});
       <div><h1>Xem thử bản đồ mẫu ⛵</h1><p>Bản đồ mẫu cho khách xem trước khi đăng nhập.</p></div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>🗺️ Bản đồ mẫu (chế độ xem thử)</h2></div>
-      <div id="previewMapWorkspace" class="map-workspace"></div>
-      <p style="margin-top:10px;font-size:13px;color:var(--muted)">Bản đồ mẫu hiển thị các tỉnh/thành Việt Nam sau sáp nhập 2025. Đăng ký để mở đầy đủ tương tác.</p>
+      <div class="panel-head"><h2>🗺️ Bản đồ mẫu (chế độ xem thử)</h2><span class="tag">Chỉ đọc</span></div>
+      <div id="previewMapWorkspace" class="map-workspace" aria-readonly="true"></div>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">Bản đồ mẫu hiển thị các tỉnh/thành Việt Nam sau sáp nhập 2025. Chế độ chỉ đọc: bạn có thể xem thông tin, không thể lưu ghi chú hay làm quiz. Đăng ký để mở đầy đủ tương tác.</p>
     </div>
   `;
   if(typeof renderVietnamMap === "function"){
     const ws = document.getElementById("previewMapWorkspace");
-    if(ws) renderVietnamMap(ws);
+    if(ws){
+      renderVietnamMap(ws);
+      // Giới hạn tương tác: khóa các nút, ô nhập và vùng bản đồ.
+      const lockInteractions = function(){
+        ws.querySelectorAll("button, input, select, textarea").forEach(function(el){ el.disabled = true; });
+        ws.querySelectorAll(".map-stage, svg, svg path, svg g, svg circle, svg text").forEach(function(el){ el.style.pointerEvents = "none"; });
+        ws.querySelectorAll("[onclick]").forEach(function(el){ el.removeAttribute("onclick"); });
+      };
+      lockInteractions();
+      const observer = new MutationObserver(lockInteractions);
+      observer.observe(ws, {childList: true, subtree: true});
+    }
   }
 })();
