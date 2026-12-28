@@ -34,7 +34,7 @@ function doRegister(e){
 GeoPage.init({
   file:"register.html", public:true, title:"Đăng ký",
   render: async () => `<div class="auth-wrap"><div class="panel">
-    <h1 style="color:var(--wood);margin-bottom:6px">⛵ Đăng ký tài khoản</h1><p style="color:var(--muted);margin-bottom:16px">Tạo tài khoản học sinh hoặc giáo viên.</p>
+    <h1>⛵ Đăng ký tài khoản</h1><p>Tạo tài khoản học sinh hoặc giáo viên.</p>
     <form onsubmit="doRegister(event)" novalidate autocomplete="on">
       <label class="form-label" for="regName">Họ và tên *</label><input class="form-control" id="regName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"><small class="field-error" id="regNameErr" role="alert"></small>
       <label class="form-label" for="regUser">Tên tài khoản *</label><input class="form-control" id="regUser" type="text" autocomplete="username" placeholder="4-20 ký tự"><small class="field-error" id="regUserErr" role="alert"></small>
@@ -43,6 +43,6 @@ GeoPage.init({
       <label class="form-label" for="regPass2">Nhập lại mật khẩu *</label><input class="form-control" id="regPass2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"><small class="field-error" id="regPass2Err" role="alert"></small>
       <label class="form-label" for="regRole">Vai trò *</label><select class="form-control" id="regRole"><option value="student">Học sinh</option><option value="teacher">Giáo viên</option></select><small class="field-error" id="regRoleErr" role="alert"></small>
       <label class="form-label" for="regClass">Lớp (nếu là học sinh)</label><input class="form-control" id="regClass" type="text" autocomplete="off" placeholder="Ví dụ: 12A3"><small class="field-error" id="regClassErr" role="alert"></small>
-      <button class="btn" style="width:100%">Tạo tài khoản</button></form>
-    <p style="margin-top:14px;text-align:center">Đã có tài khoản? <a href="login.html" style="color:var(--crimson);font-weight:700">Đăng nhập</a></p></div></div>`
+      <button class="btn btn-block">Tạo tài khoản</button></form>
+    <p class="auth-switch">Đã có tài khoản? <a href="login.html" class="auth-link">Đăng nhập</a></p></div></div>`
 });
