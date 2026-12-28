@@ -25,9 +25,11 @@ function doRegister(e){
   ["regName", "regUser", "regEmail", "regPass", "regPass2", "regRole", "regClass"].forEach(id => { const el = $(id + "Err"); if(el) el.textContent = errs[id] || ""; });
   if(Object.keys(errs).length){ toast("Vui lòng kiểm tra lại các ô báo lỗi."); return; }
   const user = {name, username, email, password:pass, role, className:role === "student" ? cls : "", active:true};
-  users.push(user); saveUsers(); setSession(username);
-  toast("Đăng ký thành công!");
-  setTimeout(() => go(ROLE_HOME[role]), 600);
+  users.push(user); saveUsers();
+  currentUser = user;
+  setSession(user.username);
+  flash("Đăng ký thành công! Chào mừng " + user.name + " đến GeoAtlas.");
+  go(ROLE_HOME[role]);
 }
 GeoPage.init({
   file:"register.html", public:true, title:"Đăng ký",
