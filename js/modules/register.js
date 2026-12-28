@@ -11,7 +11,9 @@ function doRegister(e){
   if(email.length > 254) errs.regEmail = "Email không quá 254 ký tự.";
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.regEmail = "Email chưa đúng định dạng.";
   if(pass.length < 6) errs.regPass = "Mật khẩu cần ít nhất 6 ký tự.";
-  if(pass2 !== pass) errs.regPass2 = "Mật khẩu nhập lại chưa khớp.";
+  else if(pass.length > 64) errs.regPass = "Mật khẩu không quá 64 ký tự.";
+  if(!pass2) errs.regPass2 = "Vui lòng nhập lại mật khẩu.";
+  else if(pass2 !== pass) errs.regPass2 = "Mật khẩu nhập lại chưa khớp.";
   if(!role) errs.regRole = "Vui lòng chọn vai trò.";
   ["regName", "regUser", "regEmail", "regPass", "regPass2", "regRole"].forEach(id => { $(id + "Err").textContent = errs[id] || ""; });
   if(Object.keys(errs).length){ toast("Vui lòng kiểm tra lại các ô báo lỗi."); return; }
