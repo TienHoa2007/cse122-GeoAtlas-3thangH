@@ -8,7 +8,8 @@ function doRegister(e){
   else if(!/^[\p{L}\s'-]+$/u.test(name)) errs.regName = "Họ tên chỉ gồm chữ cái, khoảng trắng, dấu gạch ngang.";
   if(!/^[a-zA-Z0-9_]{4,20}$/.test(username)) errs.regUser = "Tên tài khoản 4-20 ký tự, chỉ gồm chữ, số, dấu gạch dưới.";
   else if(users.some(x => x.username === username)) errs.regUser = "Tên tài khoản đã tồn tại.";
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.regEmail = "Email chưa đúng định dạng.";
+  if(email.length > 254) errs.regEmail = "Email không quá 254 ký tự.";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.regEmail = "Email chưa đúng định dạng.";
   if(pass.length < 6) errs.regPass = "Mật khẩu cần ít nhất 6 ký tự.";
   if(pass2 !== pass) errs.regPass2 = "Mật khẩu nhập lại chưa khớp.";
   if(!role) errs.regRole = "Vui lòng chọn vai trò.";
