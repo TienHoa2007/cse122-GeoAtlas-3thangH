@@ -50,3 +50,33 @@ window.GEOATLAS_GUEST_READ_ONLY = true;
     }
   }
 })();
+
+// Gắn nút đăng ký và thông báo sau khung xem thử
+(function buildSignupCallout(){
+  const slot = document.getElementById("previewSignup");
+  if(!slot) return;
+  slot.innerHTML = `
+    <section aria-labelledby="previewSignupTitle">
+      <div class="notice" role="note">
+        Bạn đang xem bản đồ ở chế độ khách. Đăng ký tài khoản để lưu ghi chú bài học, làm quiz và theo dõi tiến độ học tập.
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="previewSignupTitle">🚀 Sẵn sàng ra khơi cùng GeoAtlas?</h2>
+          <span class="tag tag-gold">Miễn phí</span>
+        </div>
+        <p>Tạo tài khoản học sinh hoặc giáo viên để mở đầy đủ bản đồ, bài học và bài kiểm tra.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" id="previewRegisterBtn" href="register.html">Đăng ký ngay</a>
+          <a class="btn btn-outline" id="previewLoginBtn" href="login.html">Đã có tài khoản? Đăng nhập</a>
+        </div>
+      </div>
+    </section>
+  `;
+  const registerBtn = document.getElementById("previewRegisterBtn");
+  if(registerBtn && typeof toast === "function"){
+    registerBtn.addEventListener("click", function(){
+      toast("Đang mở trang đăng ký tài khoản...");
+    });
+  }
+})();
