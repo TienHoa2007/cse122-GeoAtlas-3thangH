@@ -4,6 +4,8 @@ function doRegister(e){
   const v = id => $(id).value.trim(); const errs = {};
   const name = v("regName"), username = v("regUser"), email = v("regEmail"), pass = $("regPass").value, pass2 = $("regPass2").value, role = $("regRole").value, cls = v("regClass");
   if(name.length < 2) errs.regName = "Vui lòng nhập họ tên.";
+  else if(name.length > 60) errs.regName = "Họ tên không quá 60 ký tự.";
+  else if(!/^[\p{L}\s'-]+$/u.test(name)) errs.regName = "Họ tên chỉ gồm chữ cái, khoảng trắng, dấu gạch ngang.";
   if(!/^[a-zA-Z0-9_]{4,20}$/.test(username)) errs.regUser = "Tên tài khoản 4-20 ký tự, chỉ gồm chữ, số, dấu gạch dưới.";
   else if(users.some(x => x.username === username)) errs.regUser = "Tên tài khoản đã tồn tại.";
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.regEmail = "Email chưa đúng định dạng.";
