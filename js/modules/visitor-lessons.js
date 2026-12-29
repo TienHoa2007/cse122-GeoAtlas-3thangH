@@ -158,3 +158,57 @@ initAppPage("lessons", {role:"guest"});
 
   renderList();
 })();
+
+// Nhắc khách đăng ký khi muốn lưu ghi chú bài học.
+(function remindGuestToSaveNotes(){
+  const isGuest = typeof getSession === "function" && getSession() === "guest";
+  if(!isGuest) return;
+
+  if(typeof window.openLesson === "function"){
+    const originalOpenLesson = window.openLesson;
+    window.openLesson = function(index){
+      originalOpenLesson.apply(this, arguments);
+      const notice = document.querySelector("#appContent .notice");
+      if(notice){
+        notice.textContent = "✍️ Sổ tay ghi chú cá nhân: bạn đang ở chế độ khách, cần đăng ký tài khoản để lưu ghi chú.";
+      }
+      const noteBox = document.getElementById("lessonNote");
+      if(noteBox){
+        noteBox.setAttribute("aria-describedby", "guestNoteHint");
+        const hint = document.createElement("p");
+        hint.id = "guestNoteHint";
+        hint.className = "map-note";
+        hint.textContent = "Khách chỉ xem trước bài học. Đăng ký để lưu ghi chú vào sổ tay hải trình.";
+        noteBox.insertAdjacentElement("afterend", hint);
+      }
+    };
+  }
+
+  if(typeof window.saveNote === "function"){
+    window.saveNote = function(){
+      if(typeof openActionModal === "function"){
+        openActionModal(`
+          <h2 id="actionModalTitle">Đăng ký để lưu ghi chú ✍️</h2>
+          <p>Bạn đang xem bài học ở chế độ khách nên ghi chú chưa được lưu. Hãy đăng ký tài khoản để lưu ghi chú và theo dõi tiến độ học tập.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" id="guestNoteRegisterBtn" href="register.html">Đăng ký ngay</a>
+            <a class="btn btn-outline" href="login.html">Đã có tài khoản? Đăng nhập</a>
+            <button type="button" class="btn btn-small" id="guestNoteLaterBtn">Để sau</button>
+          </div>
+        `);
+        const laterBtn = document.getElementById("guestNoteLaterBtn");
+        if(laterBtn){
+          laterBtn.addEventListener("click", function(){ closeModal("actionModal"); });
+        }
+        const registerBtn = document.getElementById("guestNoteRegisterBtn");
+        if(registerBtn && typeof toast === "function"){
+          registerBtn.addEventListener("click", function(){
+            toast("Đang mở trang đăng ký tài khoản...");
+          });
+        }
+      } else if(typeof toast === "function"){
+        toast("Đăng ký tài khoản để lưu ghi chú bài học.");
+      }
+    };
+  }
+})();
