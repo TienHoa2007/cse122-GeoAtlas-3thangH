@@ -1,25 +1,66 @@
 /* K-05 Bản đồ 34 tỉnh/thành và quả cầu 3D cho khách */
 initAppPage("maps", {role:"guest", tab:"vn"});
 
-// Mở bản đồ 34 tỉnh/thành cho khách, kèm lời giới thiệu riêng.
-(function openGuestVietnamMap(){
+// Các chế độ xem bản đồ mà khách được phép chuyển.
+const GUEST_MAP_TABS = [
+  {tab:"vn", label:"Bản đồ Việt Nam", title:"Bản đồ Việt Nam — 34 tỉnh/thành 🗺️",
+   desc:"Khám phá 34 đơn vị hành chính sau sáp nhập 2025 và 8 đảo, quần đảo tiêu biểu."},
+  {tab:"world", label:"Quả cầu 3D", title:"Quả cầu Thế giới 3D 🌍",
+   desc:"Kéo để xoay 360°, bấm vào đại dương hoặc châu lục để xem các quốc gia."},
+  {tab:"thematic", label:"Bản đồ chuyên đề", title:"Bản đồ chuyên đề 🧭",
+   desc:"Xem hải đồ Khí hậu, Dân cư và 7 vùng kinh tế - xã hội Việt Nam."}
+];
+
+function guestMapTabInfo(tab){
+  return GUEST_MAP_TABS.find(t => t.tab === tab) || GUEST_MAP_TABS[0];
+}
+
+function buildGuestMapTabbar(){
+  const bar = document.createElement("div");
+  bar.className = "panel";
+  bar.id = "guestMapTabs";
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Chọn chế độ xem bản đồ");
+  bar.innerHTML = GUEST_MAP_TABS.map(t => `
+    <button type="button" class="chip-btn" role="tab" data-guest-map-tab="${t.tab}"
+      aria-selected="false" aria-controls="mapWorkspace">${t.label}</button>
+  `).join(" ");
+  return bar;
+}
+
+function syncGuestMapTabbar(){
+  const bar = document.getElementById("guestMapTabs");
+  if(!bar) return;
+  bar.querySelectorAll("[data-guest-map-tab]").forEach(btn => {
+    const on = btn.dataset.guestMapTab === activeMapTab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+    btn.tabIndex = on ? 0 : -1;
+  });
+}
+
+// Vẽ lại lời chào, thông báo và thanh tab sau mỗi lần renderPage() dựng lại nội dung.
+function decorateGuestMap(){
   document.title = "Bản đồ 34 tỉnh/thành | GeoAtlas";
   const content = document.getElementById("appContent");
   if(!content) return;
 
+  const info = guestMapTabInfo(activeMapTab);
   const welcome = content.querySelector(".welcome");
   if(welcome){
     welcome.innerHTML = `
       <div>
-        <h1>Bản đồ Việt Nam — 34 tỉnh/thành 🗺️</h1>
-        <p>Khám phá 34 đơn vị hành chính sau sáp nhập 2025 và 8 đảo, quần đảo tiêu biểu.</p>
+        <h1>${info.title}</h1>
+        <p>${info.desc}</p>
       </div>
       <span class="tag">Khách</span>
     `;
   }
 
   const workspace = document.getElementById("mapWorkspace");
-  if(workspace && !document.getElementById("guestMapNotice")){
+  if(!workspace) return;
+
+  if(!document.getElementById("guestMapNotice")){
     const notice = document.createElement("div");
     notice.id = "guestMapNotice";
     notice.className = "notice";
@@ -28,8 +69,42 @@ initAppPage("maps", {role:"guest", tab:"vn"});
     workspace.parentNode.insertBefore(notice, workspace);
   }
 
-  if(activeMapTab !== "vn"){
-    activeMapTab = "vn";
-    if(typeof renderMapWorkspace === "function") renderMapWorkspace();
+  if(!document.getElementById("guestMapTabs")){
+    workspace.parentNode.insertBefore(buildGuestMapTabbar(), workspace);
   }
+  syncGuestMapTabbar();
+}
+
+// Chuyển tab rồi dựng lại phần khung của khách, vì renderPage() xoá nội dung cũ.
+(function enableGuestMapTabs(){
+  const baseSwitch = window.switchMapTab;
+  window.switchMapTab = function(tab){
+    if(typeof baseSwitch === "function") baseSwitch(tab);
+    else { activeMapTab = tab; if(typeof renderPage === "function") renderPage(); }
+    decorateGuestMap();
+  };
+
+  document.addEventListener("click", e => {
+    if(!(e.target instanceof Element)) return;
+    const btn = e.target.closest("[data-guest-map-tab]");
+    if(!btn) return;
+    e.preventDefault();
+    if(btn.dataset.guestMapTab !== activeMapTab) window.switchMapTab(btn.dataset.guestMapTab);
+  });
+
+  // Phím trái/phải để chuyển tab khi thanh tab đang được chọn.
+  document.addEventListener("keydown", e => {
+    if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if(!(e.target instanceof Element)) return;
+    const btn = e.target.closest("[data-guest-map-tab]");
+    if(!btn) return;
+    e.preventDefault();
+    const i = GUEST_MAP_TABS.findIndex(t => t.tab === activeMapTab);
+    const next = (i + (e.key === "ArrowRight" ? 1 : GUEST_MAP_TABS.length - 1)) % GUEST_MAP_TABS.length;
+    window.switchMapTab(GUEST_MAP_TABS[next].tab);
+    const fresh = document.querySelector(`[data-guest-map-tab="${GUEST_MAP_TABS[next].tab}"]`);
+    if(fresh) fresh.focus();
+  });
+
+  decorateGuestMap();
 })();
