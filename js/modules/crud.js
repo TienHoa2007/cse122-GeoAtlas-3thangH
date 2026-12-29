@@ -3,8 +3,6 @@
 const Crud = {
   inst:{},
 
-  /* opt: {entity, title, singular, icon, fields, columns, searchKeys, defaults, canCreate, canEdit, canArchive,
-           filter(row)->bool, extraActions(row)->html, onChange(), emptyText} */
   mount(hostId, opt){
     const inst = {id:hostId, opt, q:"", status:"active", page:1};
     opt = Object.assign({canCreate:true, canEdit:true, canArchive:true, searchKeys:[], defaults:{}, singular:"mục"}, opt);
@@ -13,11 +11,11 @@ const Crud = {
     $(hostId).innerHTML = `
       <div class="panel-head">
         <h2>${opt.icon || ""} ${escapeHTML(opt.title)}</h2>
-        ${opt.canCreate ? `<button class="btn btn-small" onclick="Crud.openForm('${hostId}')">+ Thêm ${escapeHTML(opt.singular)}</button>` : ""}
+        ${opt.canCreate ? `<button class="btn btn-ocean btn-small" onclick="Crud.openForm('${hostId}')">+ Thêm ${escapeHTML(opt.singular)}</button>` : ""}
       </div>
-      <div class="map-tools">
-        <input class="form-control" style="margin:0;flex:1;min-width:160px" placeholder="Tìm kiếm..." aria-label="Tìm kiếm ${escapeHTML(opt.title)}" oninput="Crud.search('${hostId}', this.value)">
-        <span class="chip-group" id="${hostId}-chips"></span>
+      <div class="toolbar">
+        <input class="form-control toolbar-search" placeholder="🔍 Tìm kiếm ${escapeHTML(opt.title.toLowerCase())}..." aria-label="Tìm kiếm ${escapeHTML(opt.title)}" oninput="Crud.search('${hostId}', this.value)">
+        <div class="chip-scroll" id="${hostId}-chips"></div>
       </div>
       <div id="${hostId}-body"></div>`;
     this.renderBody(hostId);
@@ -29,20 +27,26 @@ const Crud = {
     if(o.filter) rows = rows.filter(o.filter);
     if(inst.status !== "all") rows = rows.filter(r => (r.status || "active") === inst.status);
     if(inst.q){
-      const q = inst.q.toLowerCase();
-      rows = rows.filter(r => o.searchKeys.some(k => String(r[k] === undefined ? "" : r[k]).toLowerCase().includes(q)));
+      const q = normSearch(inst.q);
+      rows = rows.filter(r => o.searchKeys.some(k => normSearch(r[k] === undefined ? "" : r[k]).includes(q)));
     }
     return rows;
   },
 
   renderBody(hostId){
     const inst = this.inst[hostId], o = inst.opt;
-    const chips = [["active", "Đang dùng"], ["archived", "Lưu trữ"], ["all", "Tất cả"]];
+    const chips = [["active", "Đang hoạt động"], ["archived", "Lưu trữ"], ["all", "Tất cả"]];
     $(hostId + "-chips").innerHTML = chips.map(([v, l]) =>
-      `<button class="chip-btn ${inst.status === v ? "active" : ""}" onclick="Crud.setStatus('${hostId}','${v}')">${l}</button>`).join("");
+      `<button type="button" class="chip-btn ${inst.status === v ? "active" : ""}" onclick="Crud.setStatus('${hostId}','${v}')">${l}</button>`).join("");
     const rows = this.rows(inst);
     if(!rows.length){
-      $(hostId + "-body").innerHTML = emptyHTML(o.emptyText || ("Chưa có " + escapeHTML(o.singular) + " nào" + (inst.q ? " khớp từ khóa" : "") + "."));
+      const act = inst.q
+        ? `<button type="button" class="btn btn-outline btn-small" onclick="Crud.clearFilters('${hostId}')">Xóa bộ lọc</button>`
+        : (o.canCreate && inst.status === "active" ? `<button type="button" class="btn btn-ocean btn-small" onclick="Crud.openForm('${hostId}')">+ Thêm ${escapeHTML(o.singular)}</button>` : "");
+      $(hostId + "-body").innerHTML = emptyHTML(
+        o.emptyText || ("Chưa có " + escapeHTML(o.singular) + " nào" + (inst.q ? " khớp từ khóa tìm kiếm" : "") + "."),
+        act
+      );
       return;
     }
     const head = o.columns.map(c => `<th>${escapeHTML(c.label)}</th>`).join("") + "<th>Trạng thái</th><th>Thao tác</th>";
@@ -50,18 +54,25 @@ const Crud = {
       const tds = o.columns.map(c => `<td>${c.render ? c.render(r) : escapeHTML(r[c.key])}</td>`).join("");
       const archived = r.status === "archived";
       const acts = (o.extraActions ? o.extraActions(r) : "")
-        + (o.canEdit && !archived ? `<button class="btn btn-outline btn-small" onclick="Crud.openForm('${hostId}', ${r.id})">Sửa</button> ` : "")
+        + (o.canEdit && !archived ? `<button class="btn btn-outline btn-small" onclick="Crud.openForm('${hostId}', ${r.id})">Sửa</button>` : "")
         + (o.canArchive ? (archived
           ? `<button class="btn btn-small btn-ocean" onclick="Crud.setArchived('${hostId}', ${r.id}, false)">Khôi phục</button>`
           : `<button class="btn btn-outline btn-small" onclick="Crud.confirmArchive('${hostId}', ${r.id})">Lưu trữ</button>`) : "");
-      return `<tr>${tds}<td><span class="status ${archived ? "status-warn" : ""}">${archived ? "Lưu trữ" : "Đang dùng"}</span></td><td style="white-space:nowrap">${acts}</td></tr>`;
+      return `<tr>${tds}<td><span class="status ${archived ? "status-warn" : ""}">${archived ? "Lưu trữ" : "Đang hoạt động"}</span></td><td class="td-actions">${acts}</td></tr>`;
     }).join("");
-    $(hostId + "-body").innerHTML = `<div class="table-wrap"><table><tr>${head}</tr>${body}</table></div>
-      <p class="map-note">${rows.length} bản ghi</p>`;
+    $(hostId + "-body").innerHTML = `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      <p class="map-note tabular">Hiển thị ${rows.length} bản ghi</p>`;
   },
 
   search(hostId, v){ this.inst[hostId].q = v; this.renderBody(hostId); },
   setStatus(hostId, v){ this.inst[hostId].status = v; this.renderBody(hostId); },
+  clearFilters(hostId){
+    this.inst[hostId].q = "";
+    this.inst[hostId].status = "active";
+    const inp = $(hostId).querySelector(".toolbar-search");
+    if(inp) inp.value = "";
+    this.renderBody(hostId);
+  },
 
   fieldHTML(f, val){
     const id = "cf_" + f.key, v = val === undefined || val === null ? "" : val;
@@ -85,11 +96,11 @@ const Crud = {
     const row = id !== undefined ? API.get(o.entity, id) : Object.assign({}, o.defaults);
     openActionModal(`
       <h2>${id !== undefined ? "Sửa" : "Thêm"} ${escapeHTML(o.singular)}</h2>
-      <p>Các ô có dấu * là bắt buộc.</p>
+      <p class="modal-sub">Các ô có dấu * là thông tin bắt buộc.</p>
       ${o.fields.map(f => this.fieldHTML(f, row[f.key])).join("")}
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px">
+      <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('actionModal')">Hủy</button>
-        <button class="btn" onclick="Crud.save('${hostId}', ${id === undefined ? "null" : id})">Lưu</button>
+        <button class="btn btn-ocean" onclick="Crud.save('${hostId}', ${id === undefined ? "null" : id})">💾 Lưu</button>
       </div>`, o.wide);
   },
 
@@ -125,22 +136,24 @@ const Crud = {
 
   confirmArchive(hostId, id){
     const o = this.inst[hostId].opt;
-    openActionModal(`<h2>Lưu trữ ${escapeHTML(o.singular)}?</h2><p>Mục này sẽ ẩn khỏi danh sách đang dùng, bạn có thể khôi phục sau.</p>
-      <div style="display:flex;gap:10px;justify-content:flex-end">
+    openActionModal(`
+      <h2>Lưu trữ ${escapeHTML(o.singular)}?</h2>
+      <p class="modal-sub">Mục này sẽ được chuyển sang trạng thái Lưu trữ và có thể khôi phục bất cứ lúc nào.</p>
+      <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('actionModal')">Hủy</button>
-        <button class="btn" onclick="Crud.setArchived('${hostId}', ${id}, true)">Lưu trữ</button></div>`);
+        <button class="btn" onclick="Crud.setArchived('${hostId}', ${id}, true)">Lưu trữ</button>
+      </div>`);
   },
   setArchived(hostId, id, flag){
     const o = this.inst[hostId].opt;
     API.setStatus(o.entity, id, flag ? "archived" : "active");
     closeModal("actionModal");
     this.renderBody(hostId);
-    toast(flag ? "Đã lưu trữ." : "Đã khôi phục.");
+    toast(flag ? "Đã chuyển vào lưu trữ." : "Đã khôi phục thành công.");
     if(o.onChange) o.onChange();
   }
 };
 
-/* mở modal dùng chung (khai báo lại để trang nào cũng có) */
 function openActionModal(html, wide){
   const box = $("actionModalBox");
   box.classList.toggle("modal-wide", !!wide);

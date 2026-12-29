@@ -1,10 +1,10 @@
-/* GeoAtlas - mock API đọc/ghi dữ liệu.
-   Dữ liệu lưu bằng LocalStorage (key geoatlas_db_<entity>), lần đầu nạp từ SEED trong js/data.js.
-   File db.json ở thư mục gốc có cùng cấu trúc, dùng khi muốn chạy bằng JSON Server. */
+/* GeoAtlas - Mock API đọc/ghi dữ liệu trên LocalStorage (key geoatlas_db_<entity>).
+   Lần đầu tự nạp từ SEED trong js/data.js. Hỗ trợ mô phỏng trạng thái lỗi và khôi phục mẫu. */
 const API = (() => {
   const PREFIX = "geoatlas_db_";
   const memory = {};
-  let latency = 0; // mili giây, dùng để mô phỏng trạng thái "đang tải"
+  let latency = 0;
+  let forceNextError = false;
 
   function readRaw(entity){
     try { const v = localStorage.getItem(PREFIX + entity); return v === null ? null : JSON.parse(v); }
@@ -23,13 +23,17 @@ const API = (() => {
     return rows;
   }
   function wait(){
-    if(location.search.includes("simulate=error")) return Promise.reject(new Error("Lỗi mô phỏng (simulate=error)."));
+    if(forceNextError || location.search.includes("simulate=error")){
+      forceNextError = false;
+      return Promise.reject(new Error("Kết nối Hải đồ tạm gián đoạn (trạng thái lỗi mô phỏng)."));
+    }
     return new Promise(res => setTimeout(res, latency));
   }
   function now(){ return new Date().toISOString().slice(0, 19); }
 
   return {
     setLatency(ms){ latency = ms; },
+    simulateError(){ forceNextError = true; },
     listSync,
     list(entity){ return wait().then(() => listSync(entity)); },
     get(entity, id){ return listSync(entity).find(r => String(r.id) === String(id)) || null; },
@@ -52,6 +56,11 @@ const API = (() => {
     reset(entity){
       try { localStorage.removeItem(PREFIX + entity); } catch(e) {}
       delete memory[entity];
+    },
+    resetAll(){
+      if(typeof SEED !== "undefined"){
+        Object.keys(SEED).forEach(k => this.reset(k));
+      }
     }
   };
 })();

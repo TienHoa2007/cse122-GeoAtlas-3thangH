@@ -3,281 +3,510 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GeoAtlas | Hải trình Địa lí THPT</title>
+    <meta
+      name="description"
+      content="GeoAtlas — Nền tảng học và dạy Địa lí THPT mang phong cách hải trình tìm kho báu. Chuẩn GDPT 2018 và cập nhật 34 tỉnh/thành 2025."
+    />
+    <title>GeoAtlas · Hải trình Địa lí THPT cùng Thuyền trưởng Atlas</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/brand/logo-mark.svg"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <!-- TRANG CHỦ CÔNG KHAI -->
+  <body class="is-landing">
+    <a class="skip-link" href="#home">Đến nội dung chính</a>
+
     <div id="publicSite">
       <header class="navbar">
-        <a href="#home" class="logo"
-          ><span class="logo-icon">🧭</span> GeoAtlas</a
-        >
-        <nav class="nav-links" aria-label="Điều hướng chính">
-          <a href="#home">Trang chủ</a>
-          <a href="#about">Hải trình</a>
-          <a href="#preview">Xem thử</a>
-          <a href="#courses">Kho báu tri thức</a>
-          <a href="#teachers">Thuyền trưởng</a>
+        <a href="#home" class="logo">
+          <img
+            class="logo-img"
+            src="assets/images/brand/logo-mark.svg"
+            alt=""
+            width="38"
+            height="38"
+          />
+          <span>GeoAtlas</span>
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng trang chủ">
+          <a href="#features">Tính năng</a>
+          <a href="#tryout">Thử nhanh 2025</a>
+          <a href="#courses">Lộ trình 3 chặng</a>
+          <a href="#roles">Không gian vai trò</a>
+          <a href="#faq">Hỏi đáp</a>
         </nav>
         <div class="nav-actions">
+          <button
+            type="button"
+            class="btn-icon"
+            data-theme-toggle
+            onclick="toggleTheme()"
+            aria-label="Đổi chế độ Sáng / Tối"
+          >
+            🌙
+          </button>
           <a
-            class="btn btn-outline btn-small"
+            class="btn btn-ghost btn-small"
             id="navLogin"
             href="pages/login.html"
-            >Đăng nhập</a
           >
-          <a
-            class="btn btn-gold btn-small"
-            id="navRegister"
-            href="pages/register.html"
-            >Đăng ký</a
-          >
+            Đăng nhập
+          </a>
+          <a class="btn btn-small" id="navRegister" href="pages/register.html">
+            Đăng ký
+          </a>
         </div>
       </header>
 
-      <main id="main-content">
-      <section class="hero" id="home">
-        <div class="container hero-grid">
-          <div>
-            <div class="eyebrow">
-              ⛵ HẢI TRÌNH TRI THỨC • CHƯƠNG TRÌNH GDPT 2018 &amp; 2025
+      <main>
+        <!-- HERO (LINGUAFLOW AIRY WAVE STYLE + GEOATLAS TREASURE VOYAGE) -->
+        <section class="ga-landing-hero" id="home">
+          <div class="container hero-grid">
+            <div>
+              <div class="kicker-line">
+                ĐỊA LÍ THPT CÙNG THUYỀN TRƯỞNG ATLAS
+              </div>
+              <h1>
+                Học Địa lí như
+                <span class="hl-ocean">chinh phục kho báu</span>
+                <span class="hl-gold">mỗi ngày.</span>
+              </h1>
+              <p class="hero-lead">
+                Từ bản đồ
+                <strong>34 tỉnh/thành Việt Nam sau sáp nhập 2025</strong> đến
+                <strong>Quả cầu 3D xoay 360°</strong> và 4 lớp chồng khí hậu –
+                kinh tế, khám phá trọn bộ chương trình GDPT 2018 theo nhịp hải
+                trình của riêng bạn.
+              </p>
+
+              <div class="hero-actions">
+                <button
+                  type="button"
+                  class="hero-cta-pill"
+                  onclick="loginGuest()"
+                >
+                  <span>Ra khơi thử ngay</span>
+                  <span class="hero-cta-circle" aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  onclick="openLogin()"
+                >
+                  Đăng nhập nhanh (4 vai trò)
+                </button>
+              </div>
+
+              <div class="hero-perks">
+                <span class="hero-perk"
+                  ><span class="perk-check">✓</span> Không cần tài khoản</span
+                >
+                <span class="hero-perk"
+                  ><span class="perk-check">✓</span> Cập nhật 34 tỉnh 2025</span
+                >
+                <span class="hero-perk"
+                  ><span class="perk-check">✓</span> 21 chuyên đề lớp
+                  10–12</span
+                >
+              </div>
             </div>
-            <h1>Khám phá Địa lí như <span>chinh phục kho báu</span></h1>
-            <p>
-              GeoAtlas đưa bạn qua từng chặng hải đồ: từ Địa lí tự nhiên đại
-              cương lớp 10, kinh tế - xã hội thế giới lớp 11 đến Địa lí Việt Nam
-              34 tỉnh thành sau sáp nhập 2025.
-            </p>
-            <div class="hero-actions">
-              <button class="btn" onclick="openRegister()">
-                Ra khơi miễn phí →
+
+            <div class="hero-visual">
+              <div class="hero-art-ring">
+                <img
+                  src="assets/images/brand/hero-voyage.jpg"
+                  alt="Quả cầu Địa lí GeoAtlas, tàu buồm hải trình, la bàn vàng và bản đồ kho báu"
+                />
+                <div class="floating float-one">
+                  <span>🧭</span> <span>34 Tỉnh/Thành &amp; Quần đảo 2025</span>
+                </div>
+                <div class="floating float-two">
+                  <span>🪙</span>
+                  <span>Tích xu tri thức · Mở rương kho báu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <svg
+            class="ga-hero-wave"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="rgba(201,98,35,0.09)"
+              d="M0,48 C280,118 540,10 880,68 C1140,112 1320,54 1440,38 L1440,120 L0,120 Z"
+            ></path>
+            <path
+              fill="var(--surface)"
+              d="M0,78 C320,24 620,112 960,64 C1180,32 1340,70 1440,60 L1440,120 L0,120 Z"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 01: 4 Ô TÍNH NĂNG PASTEL KIỂU LINGUAFLOW -->
+        <section class="section" id="features">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">01 · KHO CÔNG CỤ HẢI TRÌNH</div>
+              <h2>Bốn cách chinh phục bản đồ &amp; kiến thức Địa lí</h2>
+              <p>
+                Mọi học liệu trực quan đều sẵn sàng chỉ sau một cú chạm, từ bản
+                đồ đa giác 2025 đến lớp chồng GIS và trắc nghiệm giải thích tức
+                thì.
+              </p>
+            </div>
+
+            <div class="ga-skill-grid">
+              <button
+                type="button"
+                class="ga-skill-tile t-sky"
+                onclick="loginGuest()"
+              >
+                <span class="ga-tile-ico">🗺️</span>
+                <span>
+                  <strong>Hải đồ 34 Tỉnh</strong>
+                  <small>Sáp nhập 2025 &amp; 8 đảo</small>
+                </span>
               </button>
               <button
                 type="button"
-                class="btn btn-gold"
-                id="guestExploreBtn"
-                aria-label="Khám phá GeoAtlas với tư cách khách"
+                class="ga-skill-tile t-mint"
+                onclick="loginGuest()"
               >
-                Khám phá với tư cách Khách
+                <span class="ga-tile-ico">🧩</span>
+                <span>
+                  <strong>Lớp chồng GIS</strong>
+                  <small>Khí hậu · Địa hình · Kinh tế</small>
+                </span>
               </button>
-              <a class="btn btn-outline" href="#courses">Xem các chặng học</a>
+              <button
+                type="button"
+                class="ga-skill-tile t-violet"
+                onclick="openLogin()"
+              >
+                <span class="ga-tile-ico">🪙</span>
+                <span>
+                  <strong>Trắc nghiệm Kho báu</strong>
+                  <small>Giải thích từng đáp án</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="ga-skill-tile t-gold"
+                onclick="loginGuest()"
+              >
+                <span class="ga-tile-ico">🌍</span>
+                <span>
+                  <strong>Quả cầu 3D</strong>
+                  <small>Xoay 360° · 7 Châu lục</small>
+                </span>
+              </button>
             </div>
           </div>
-          <div class="hero-art">
-            <img
-              src="assets/images/treasure-map.png"
-              alt="Bản đồ kho báu Địa lí GeoAtlas"
-            />
-            <div class="floating float-one">
-              🧭 34 Tỉnh/Thành &amp; Quần đảo
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="section" id="about">
-        <div class="container">
-          <div class="section-head">
-            <h2>La bàn định hướng mọi chặng khám phá</h2>
-            <p>
-              Không gian học tập tương tác mang phong cách hải đồ cổ dành cho
-              học sinh và giáo viên THPT.
-            </p>
-          </div>
-          <div class="grid">
-            <div class="card">
-              <div class="card-icon">🗺️</div>
-              <h3>Hải đồ &amp; Quả cầu 3D</h3>
+        <!-- 02: TRẢI NGHIỆM TƯƠNG TÁC NGAY TRÊN TRANG CHỦ -->
+        <section class="section section-alt" id="tryout">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">02 · THỬ THÁCH 1 PHÚT</div>
+              <h2>Tra cứu nhanh 6 TP Trung ương 2025 &amp; Đố vui Địa lí</h2>
               <p>
-                Tương tác trực tiếp với bản đồ 34 tỉnh/thành Việt Nam (sau sáp
-                nhập 2025), các quần đảo và quả cầu thế giới xoay 360°.
+                Trải nghiệm ngay không cần đăng nhập — bấm chọn từng thành phố
+                hoặc trả lời nhanh 1 câu để xem giải thích tức thì.
               </p>
             </div>
-            <div class="card">
-              <div class="card-icon">📜</div>
-              <h3>Chuẩn Thông tư 17/2025</h3>
-              <p>
-                Hệ thống 21 chuyên đề lớp 10, 11, 12 bám sát Chương trình GDPT
-                2018 hiện hành kèm sổ ghi chú cá nhân.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-icon">🪙</div>
-              <h3>Luyện tập giải thích tức thì</h3>
-              <p>
-                Trả lời trắc nghiệm theo từng chặng và nhận ngay giải thích chi
-                tiết đúng/sai dưới mỗi câu hỏi.
-              </p>
+
+            <div class="tryout-box">
+              <div class="scroll-card" id="homeCityExplorer"></div>
+              <div class="scroll-card" id="homeMiniQuiz"></div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="section" id="preview">
-        <div class="container">
-          <div class="section-head">
-            <h2>Xem thử trước khi ra khơi</h2>
-            <p>
-              Chưa cần tài khoản, bạn vẫn có thể xem trước bản đồ mẫu, kho bài
-              học công khai và bản đồ 34 tỉnh/thành.
-            </p>
-          </div>
-          <div class="grid" id="guestPreviewLinks"></div>
-        </div>
-      </section>
+        <!-- 03: LỘ TRÌNH 3 CHẶNG HẢI TRÌNH -->
+        <section class="section" id="courses">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">03 · LỘ TRÌNH 3 CHẶNG HẢI ĐỒ</div>
+              <h2>Hành trình khám phá trọn bộ Địa lí THPT</h2>
+              <p>
+                21 chuyên đề lớp 10, 11, 12 bám sát Thông tư 17/2025/TT-BGDĐT,
+                kết hợp Sổ tay ghi chú cá nhân và bản đồ đối chiếu.
+              </p>
+            </div>
 
-      <section class="section section-alt" id="courses">
-        <div class="container">
-          <div class="section-head">
-            <h2>Ba chặng hải trình kho báu</h2>
-            <p>
-              Kiến thức Địa lí THPT được tổ chức mạch lạc theo từng khối lớp.
-            </p>
-          </div>
-          <div class="grid">
-            <div class="card lesson-card">
-              <div class="lesson-cover cover-10">🌋</div>
-              <div class="lesson-content">
-                <span class="tag">CHẶNG 1 • LỚP 10</span>
-                <h3>Địa lí đại cương &amp; Kinh tế - Xã hội</h3>
-                <p>
-                  Bản đồ, Trái Đất, Thạch quyển, Khí quyển, Thủy quyển, Sinh
-                  quyển, Dân cư và các ngành kinh tế.
+            <div class="dashboard-grid" style="align-items: center">
+              <div class="ga-voyage-rows">
+                <div class="ga-voyage-row done">
+                  <div class="ga-voyage-node">🌋</div>
+                  <div class="ga-voyage-card">
+                    <div>
+                      <span class="tag tag-emerald mb-sm"
+                        >CHẶNG 1 · LỚP 10</span
+                      >
+                      <h3>Địa lí Đại cương &amp; Kinh tế - Xã hội</h3>
+                      <p class="muted">
+                        Bản đồ &amp; GPS, Trái Đất, Thạch quyển, Khí quyển, Thủy
+                        quyển, Sinh quyển &amp; các ngành kinh tế.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-outline btn-small"
+                      onclick="loginGuest()"
+                    >
+                      Xem chặng 1 →
+                    </button>
+                  </div>
+                </div>
+                <div class="ga-voyage-row current">
+                  <div class="ga-voyage-node">⛵</div>
+                  <div class="ga-voyage-card">
+                    <div>
+                      <span class="tag mb-sm">CHẶNG 2 · LỚP 11</span>
+                      <h3>Địa lí Kinh tế - Xã hội Thế giới</h3>
+                      <p class="muted">
+                        Toàn cầu hóa, An ninh toàn cầu, EU, ASEAN, Mỹ Latinh,
+                        Tây Nam Á và các cường quốc trên Quả cầu 3D.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-small"
+                      onclick="loginGuest()"
+                    >
+                      Xem chặng 2 →
+                    </button>
+                  </div>
+                </div>
+                <div class="ga-voyage-row">
+                  <div class="ga-voyage-node">💎</div>
+                  <div class="ga-voyage-card">
+                    <div>
+                      <span class="tag tag-gold mb-sm"
+                        >CHẶNG 3 · LỚP 12 (2025)</span
+                      >
+                      <h3>Địa lí Việt Nam 34 Tỉnh/Thành mới</h3>
+                      <p class="muted">
+                        Vị trí địa lí 34 đơn vị hành chính sau sáp nhập, Biển
+                        Đông, Hoàng Sa – Trường Sa và 7 vùng kinh tế.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-gold btn-small"
+                      onclick="loginGuest()"
+                    >
+                      Xem chặng 3 →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="scroll-card"
+                style="text-align: center; padding: 20px"
+              >
+                <img
+                  src="assets/images/brand/treasure-island.jpg"
+                  alt="Đảo kho báu Địa lí 3D với hải đăng, đường hải trình và rương báu"
+                  style="
+                    width: 100%;
+                    border-radius: 20px;
+                    display: block;
+                    margin-bottom: 14px;
+                  "
+                />
+                <h3>Mỗi chặng học mở khóa một vùng đất mới</h3>
+                <p class="muted mt-sm">
+                  Lưu ghi chú, làm trắc nghiệm và nộp bài tập để tích lũy Xu tri
+                  thức &amp; thăng cấp Nhà thám hiểm.
                 </p>
-                <button class="btn btn-small" onclick="openLogin()">
-                  Mở bản đồ chặng 1
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: KHÔNG GIAN 4 VAI TRÒ -->
+        <section class="section section-alt" id="roles">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">04 · KHÔNG GIAN ĐA VAI TRÒ</div>
+              <h2>Một lớp học Địa lí trọn vẹn từ học liệu đến phản hồi</h2>
+              <p>
+                Chuyển nhanh giữa góc nhìn Học sinh, Giáo viên và Quản trị viên
+                chỉ với một cú nhấp chuột.
+              </p>
+              <div class="mt-md">
+                <div class="segmented" id="homeRoleTabs" role="tablist">
+                  <button
+                    type="button"
+                    class="segmented-btn active"
+                    onclick="renderHomeRoleTab('student', this)"
+                  >
+                    🧭 Học sinh
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    onclick="renderHomeRoleTab('teacher', this)"
+                  >
+                    ☸️ Giáo viên
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    onclick="renderHomeRoleTab('admin', this)"
+                  >
+                    🛡️ Quản trị viên
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="homeRoleCards"></div>
+          </div>
+        </section>
+
+        <!-- 05: FAQ & CTA STRIP -->
+        <section class="section" id="faq">
+          <div class="container">
+            <div class="section-head">
+              <div class="eyebrow">05 · CÂU HỎI THƯỜNG GẶP</div>
+              <h2>Giải đáp nhanh trước khi ra khơi</h2>
+            </div>
+
+            <div class="faq-list mb-md">
+              <details class="faq-item" open>
+                <summary>
+                  Bản đồ 34 tỉnh/thành trên GeoAtlas cập nhật theo căn cứ nào?
+                </summary>
+                <p>
+                  Toàn bộ bản đồ đa giác, dữ liệu diện tích – dân số, hồ sơ vùng
+                  đất và câu hỏi trắc nghiệm đều bám sát Nghị quyết
+                  202/2025/QH15 (28 tỉnh &amp; 6 thành phố trực thuộc Trung
+                  ương: Hà Nội, Hải Phòng, Huế, Đà Nẵng, TP. Hồ Chí Minh, Cần
+                  Thơ) cùng Thông tư 17/2025/TT-BGDĐT.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  Tôi có thể thử trọn vòng Giao bài → Nộp bài → Chấm bài bằng AI
+                  gợi ý không?
+                </summary>
+                <p>
+                  Có! Đăng nhập nhanh vai trò Giáo viên → vào mục Giao &amp;
+                  Chấm bài để tạo bài tập → đổi vai trò ngay trên thanh trên
+                  sang Học sinh để nộp bài → quay lại Giáo viên bấm "AI gợi ý
+                  chấm bài", xem giải thích tiêu chí rồi công bố điểm.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  Chế độ Hải đồ Đêm (Dark Mode) và dữ liệu học tập có được lưu
+                  lại không?
+                </summary>
+                <p>
+                  Tất cả ghi chú bài học, bài nộp, điểm chấm, bản đồ tự dựng và
+                  cài đặt giao diện đều lưu tự động trên LocalStorage trình
+                  duyệt và giữ nguyên khi chuyển vai trò. Bạn có thể bấm "Khôi
+                  phục dữ liệu mẫu" ở chân trang bất cứ lúc nào.
+                </p>
+              </details>
+            </div>
+
+            <div class="cta-strip mt-md">
+              <div>
+                <h2>Sẵn sàng ra khơi cùng Thuyền trưởng Atlas?</h2>
+                <p>
+                  Mở Hải đồ 34 tỉnh/thành 2025, xoay Quả cầu 3D và khám phá
+                  không gian học Địa lí hiện đại ngay bây giờ.
+                </p>
+              </div>
+              <div class="btn-group">
+                <a class="btn btn-gold" href="pages/register.html"
+                  >Đăng ký miễn phí →</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  style="
+                    background: rgba(255, 255, 255, 0.14);
+                    color: #fff;
+                    border-color: rgba(255, 255, 255, 0.35);
+                  "
+                  onclick="openLogin()"
+                >
+                  Mở tài khoản Demo
                 </button>
               </div>
             </div>
-            <div class="card lesson-card">
-              <div class="lesson-cover cover-11">⛵</div>
-              <div class="lesson-content">
-                <span class="tag">CHẶNG 2 • LỚP 11</span>
-                <h3>Địa lí Kinh tế - Xã hội Thế giới</h3>
-                <p>
-                  Toàn cầu hóa, An ninh toàn cầu, các khu vực (EU, Đông Nam Á,
-                  Mỹ Latinh, Tây Nam Á) và các cường quốc.
-                </p>
-                <button class="btn btn-small" onclick="openLogin()">
-                  Mở bản đồ chặng 2
-                </button>
-              </div>
-            </div>
-            <div class="card lesson-card">
-              <div class="lesson-cover cover-12">💎</div>
-              <div class="lesson-content">
-                <span class="tag tag-gold">CHẶNG 3 • LỚP 12</span>
-                <h3>Địa lí Việt Nam (Cập nhật 2025)</h3>
-                <p>
-                  Vị trí địa lí 34 tỉnh/thành mới, thiên nhiên nhiệt đới ẩm gió
-                  mùa, dân số và các vùng kinh tế - xã hội.
-                </p>
-                <button class="btn btn-small" onclick="openLogin()">
-                  Mở bản đồ chặng 3
-                </button>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
-
-      <section class="section" id="teachers">
-        <div class="container">
-          <div class="section-head">
-            <h2>Công cụ dành cho Thuyền trưởng (Giáo viên)</h2>
-            <p>
-              Theo dõi tiến độ giảng dạy từng buổi, quản lý lớp học và ngân hàng
-              câu hỏi.
-            </p>
-          </div>
-          <div class="grid">
-            <div class="card">
-              <div class="card-icon">👩‍🏫</div>
-              <h3>Soạn hải trình bài giảng</h3>
-              <p>
-                Quản lý bài giảng chuẩn GDPT 2018 và tạo mới nội dung giảng dạy
-                trực quan.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-icon">📊</div>
-              <h3>Sổ điểm &amp; Tiến độ từng buổi</h3>
-              <p>
-                Xem chi tiết từng học sinh trong lớp, theo dõi bài đã dạy hôm
-                nay và bài cần dạy buổi tiếp theo.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-icon">🤖</div>
-              <h3>AI trợ giảng hải trình</h3>
-              <p>
-                Gợi ý phương pháp phân tích biểu đồ, bản đồ và giải đáp nhanh
-                kiến thức Địa lí.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
       </main>
 
-      <footer>
-        <strong>☸️ GeoAtlas – HẢI TRÌNH DẠY VÀ HỌC ĐỊA LÍ THPT</strong>
-        <p>
-          Học Địa lí bằng khám phá bản đồ kho báu, dữ liệu cập nhật 2025 và trải
-          nghiệm tương tác.
-        </p>
+      <footer class="site-footer">
+        <div class="container">
+          <strong>🧭 GeoAtlas · Hải trình Dạy và Học Địa lí THPT</strong>
+          <p>
+            Phong cách Hải trình tìm kho báu · Chuẩn GDPT 2018 &amp; 34
+            tỉnh/thành 2025 (CSE122).
+          </p>
+        </div>
       </footer>
     </div>
 
-    <!-- ỨNG DỤNG SAU ĐĂNG NHẬP -->
-
-    <!-- MODAL ĐĂNG NHẬP -->
-    <div
-      class="modal"
-      id="loginModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="loginTitle"
-    >
+    <!-- MODAL ĐĂNG NHẬP NHANH -->
+    <div class="modal" id="loginModal">
       <div class="modal-box">
         <button
           type="button"
           class="modal-close"
-          aria-label="Đóng hộp thoại đăng nhập"
           onclick="closeModal('loginModal')"
+          aria-label="Đóng"
         >
           ✕
         </button>
-        <h2 id="loginTitle">🧭 Mở khóa Hải đồ</h2>
-        <p>Đăng nhập để tiếp tục hành trình chinh phục kho báu Địa lí.</p>
+        <h2>🧭 Đăng nhập GeoAtlas</h2>
+        <p class="modal-sub">
+          Vào không gian học tập hoặc chọn 1 trong 4 vai trò trải nghiệm nhanh.
+        </p>
         <label class="form-label" for="loginUser">Tên tài khoản</label>
         <input
           class="form-control"
           id="loginUser"
+          placeholder="student, teacher hoặc admin"
           autocomplete="username"
-          aria-describedby="loginUserErr"
-          placeholder="Nhập tên tài khoản"
         />
-        <small class="field-error" id="loginUserErr" role="alert"></small>
         <label class="form-label" for="loginPass">Mật khẩu</label>
-        <input
-          class="form-control"
-          id="loginPass"
-          type="password"
-          autocomplete="current-password"
-          aria-describedby="loginPassErr"
-          placeholder="Nhập mật khẩu"
-        />
-        <small class="field-error" id="loginPassErr" role="alert"></small>
-        <small class="field-error" id="loginErr" role="alert"></small>
+        <div class="pw-wrap">
+          <input
+            class="form-control"
+            id="loginPass"
+            type="password"
+            placeholder="Nhập mật khẩu"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="pw-toggle"
+            onclick="togglePassword('loginPass', this)"
+            aria-label="Hiện hoặc ẩn mật khẩu"
+          >
+            👁️
+          </button>
+        </div>
         <button type="button" class="btn btn-block" onclick="login()">
           Vào hải trình →
         </button>
@@ -292,10 +521,14 @@
             "
             >Đăng ký ngay</a
           >
+          ·
+          <a href="pages/forgot-password.html" class="auth-link"
+            >Quên mật khẩu?</a
+          >
         </p>
-        <details class="demo-accounts">
+        <details class="demo-accounts" open>
           <summary>
-            Tài khoản dùng thử nhanh
+            ⚡ Đăng nhập 1-click theo vai trò (mật khẩu: 123456)
           </summary>
           <div class="demo-accounts-list">
             <button
@@ -303,92 +536,86 @@
               class="btn btn-outline btn-small"
               onclick="quickLogin('student', '123456')"
             >
-              Học sinh (student)
+              🧭 Học sinh
             </button>
             <button
               type="button"
               class="btn btn-outline btn-small"
               onclick="quickLogin('teacher', '123456')"
             >
-              Giáo viên (teacher)
+              ☸️ Giáo viên
             </button>
             <button
               type="button"
               class="btn btn-outline btn-small"
               onclick="quickLogin('admin', '123456')"
             >
-              Admin (admin)
+              🛡️ Admin
+            </button>
+            <button
+              type="button"
+              class="btn btn-gold btn-small"
+              onclick="loginGuest()"
+            >
+              ⛵ Khách
             </button>
           </div>
         </details>
       </div>
     </div>
 
-    <!-- MODAL ĐĂNG KÝ -->
-    <div
-      class="modal"
-      id="registerModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="registerTitle"
-    >
+    <!-- MODAL ĐĂNG KÝ NHANH -->
+    <div class="modal" id="registerModal">
       <div class="modal-box">
         <button
           type="button"
           class="modal-close"
-          aria-label="Đóng hộp thoại đăng ký"
           onclick="closeModal('registerModal')"
+          aria-label="Đóng"
         >
           ✕
         </button>
-        <h2 id="registerTitle">📜 Ghi danh Thám hiểm</h2>
-        <p>Tạo tài khoản mới để lưu tiến độ và ghi chú cá nhân.</p>
+        <h2>⛵ Tạo tài khoản GeoAtlas</h2>
+        <p class="modal-sub">
+          Ghi danh Học sinh hoặc Giáo viên để lưu sổ tay và bài tập.
+        </p>
         <label class="form-label" for="regName">Họ và tên</label>
         <input
           class="form-control"
           id="regName"
-          autocomplete="name"
-          aria-describedby="regNameErr"
-          placeholder="Nguyễn Văn A"
+          placeholder="Nguyễn Minh Anh"
         />
-        <small class="field-error" id="regNameErr" role="alert"></small>
         <label class="form-label" for="regUser">Tên tài khoản</label>
-        <input
-          class="form-control"
-          id="regUser"
-          autocomplete="username"
-          aria-describedby="regUserErr"
-          placeholder="Tên đăng nhập"
-        />
-        <small class="field-error" id="regUserErr" role="alert"></small>
+        <input class="form-control" id="regUser" placeholder="minhanh_12a1" />
         <label class="form-label" for="regPass">Mật khẩu</label>
-        <input
-          class="form-control"
-          id="regPass"
-          type="password"
-          autocomplete="new-password"
-          aria-describedby="regPassErr"
-          placeholder="Tối thiểu 6 ký tự"
-        />
-        <small class="field-error" id="regPassErr" role="alert"></small>
+        <div class="pw-wrap">
+          <input
+            class="form-control"
+            id="regPass"
+            type="password"
+            placeholder="Tối thiểu 6 ký tự"
+          />
+          <button
+            type="button"
+            class="pw-toggle"
+            onclick="togglePassword('regPass', this)"
+            aria-label="Hiện hoặc ẩn mật khẩu"
+          >
+            👁️
+          </button>
+        </div>
         <label class="form-label" for="regRole">Vai trò</label>
-        <select
-          class="form-control"
-          id="regRole"
-          aria-describedby="regRoleErr"
-        >
+        <select class="form-control" id="regRole">
           <option value="student">Học sinh (Nhà thám hiểm)</option>
           <option value="teacher">Giáo viên (Thuyền trưởng)</option>
         </select>
-        <small class="field-error" id="regRoleErr" role="alert"></small>
-        <small class="field-error" id="regErr" role="alert"></small>
         <button type="button" class="btn btn-block" onclick="register()">
-          Tạo tài khoản &amp; Ra khơi
+          Tạo tài khoản &amp; Ra khơi →
         </button>
       </div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/main.js"></script>
     <script src="js/data.js"></script>

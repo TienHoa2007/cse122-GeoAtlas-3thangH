@@ -1,13 +1,14 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Không tìm thấy trang | GeoAtlas</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/brand/logo-mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/style.css" />
@@ -15,25 +16,22 @@
   </head>
   <body>
     <header class="navbar">
-      <a href="../index.html" class="logo"
-        ><span class="logo-icon">🧭</span> GeoAtlas</a
-      >
+      <a href="../index.html" class="logo"><span class="logo-icon">🧭</span> GeoAtlas</a>
       <div class="nav-actions">
+        <button type="button" class="btn-icon" data-theme-toggle onclick="toggleTheme()" aria-label="Chuyển chế độ Sáng / Tối">🌙</button>
         <a class="btn btn-outline btn-small" href="login.html">Đăng nhập</a>
         <a class="btn btn-gold btn-small" href="register.html">Đăng ký</a>
       </div>
     </header>
     <main class="container">
       <div class="auth-wrap">
-        <div class="panel state-box">
+        <div class="state-box">
           <div class="state-icon">🧭</div>
-          <h1 class="state-title">Lỗi 404</h1>
-          <p>Trang bạn tìm không tồn tại hoặc đã được di chuyển.</p>
-          <div
-            class="chip-group state-actions"
-          >
-            <a class="btn" id="errHome" href="../index.html">Về trang chủ</a
-            ><button class="btn btn-outline" id="errBack">Quay lại</button>
+          <h1 class="state-title">Lỗi 404 — Lạc khỏi hải đồ</h1>
+          <p>Trang bạn tìm không tồn tại hoặc tọa độ đã thay đổi. Hãy quay về hải trình chính.</p>
+          <div class="chip-group state-actions">
+            <a class="btn btn-ocean" id="errHome" href="../index.html">Về trang chủ</a>
+            <button type="button" class="btn btn-outline" id="errBack">← Quay lại</button>
           </div>
         </div>
       </div>
