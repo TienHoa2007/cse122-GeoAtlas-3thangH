@@ -13,11 +13,12 @@ initAppPage("lessons", {role:"guest"});
   }
 })();
 
-// Bộ lọc bài học công khai theo khối lớp 10/11/12.
-(function buildGradeFilter(){
+// Bộ lọc theo khối lớp, thẻ bài học gọn và trạng thái rỗng cho trang bài học công khai.
+(function buildPublicLessonBrowser(){
   const host = document.getElementById("lessonList");
-  if(!host || typeof lessons === "undefined" || typeof lessonList !== "function") return;
+  if(!host || typeof lessons === "undefined") return;
   const content = host.parentNode;
+  const searchBox = document.getElementById("searchBox");
   const oldChips = content.querySelectorAll(".chip-btn");
   const oldFilterPanel = oldChips.length ? oldChips[0].closest(".panel") : null;
   const grades = [
@@ -26,8 +27,81 @@ initAppPage("lessons", {role:"guest"});
     {value:"11", label:"Lớp 11"},
     {value:"12", label:"Lớp 12"}
   ];
+  let activeGrade = "all";
+
+  host.setAttribute("role", "region");
+  host.setAttribute("aria-label", "Danh sách bài học công khai");
+
   const countFor = function(value){
     return value === "all" ? lessons.length : lessons.filter(l => String(l.grade) === value).length;
+  };
+  const shortDesc = function(text, max){
+    const s = String(text || "").trim();
+    if(s.length <= max) return s;
+    const cut = s.slice(0, max);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + "…";
+  };
+  const searchText = function(){
+    return searchBox ? searchBox.value.trim().toLowerCase() : "";
+  };
+  const escape = function(s){
+    return typeof escapeHTML === "function"
+      ? escapeHTML(String(s))
+      : String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  };
+
+  const cardHTML = function(l, idx){
+    const stage = l.stage || ("Lớp " + l.grade);
+    return `<article class="card lesson-card" data-search="${escape(l.title + " " + (l.topic || "") + " lớp " + l.grade)}">
+      <div class="lesson-cover cover-${escape(l.grade)}" aria-hidden="true">${escape(l.icon || "📜")}</div>
+      <div class="lesson-content">
+        <span class="tag">${escape(stage)} • LỚP ${escape(l.grade)}</span>
+        <h3>${escape(l.title)}</h3>
+        <p>${escape(shortDesc(l.desc, 130))}</p>
+        <button type="button" class="btn btn-small" onclick="openLesson(${idx})">Khám phá chặng →</button>
+      </div>
+    </article>`;
+  };
+
+  const emptyState = function(message, withReset){
+    return `<div class="panel state-box" role="status">
+      <div class="state-icon" aria-hidden="true">🧭</div>
+      <p>${escape(message)}</p>
+      ${withReset ? '<button type="button" class="btn btn-outline btn-small" data-reset-lessons>Xem tất cả bài học</button>' : ''}
+    </div>`;
+  };
+
+  const visibleItems = function(){
+    const q = searchText();
+    return lessons.filter(function(l){
+      if(activeGrade !== "all" && String(l.grade) !== activeGrade) return false;
+      if(!q) return true;
+      return (l.title + " " + (l.topic || "") + " lớp " + l.grade).toLowerCase().includes(q);
+    });
+  };
+
+  const renderList = function(){
+    const items = visibleItems();
+    if(!items.length){
+      const q = searchText();
+      const message = q
+        ? 'Không tìm thấy bài học phù hợp với từ khóa "' + (searchBox ? searchBox.value.trim() : q) + '".'
+        : "Khối lớp này chưa có bài học công khai.";
+      host.innerHTML = emptyState(message, true);
+      return;
+    }
+    host.innerHTML = `<div class="grid">${items.map(function(l){
+      return cardHTML(l, lessons.indexOf(l));
+    }).join("")}</div>`;
+  };
+
+  const syncButtons = function(){
+    buttons.forEach(function(btn){
+      const active = btn.dataset.grade === activeGrade;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   };
 
   const panel = document.createElement("section");
@@ -52,21 +126,13 @@ initAppPage("lessons", {role:"guest"});
     btn.setAttribute("aria-pressed", g.value === "all" ? "true" : "false");
     if(g.value === "all") btn.classList.add("active");
     btn.addEventListener("click", function(){
-      applyFilter(g.value);
+      activeGrade = g.value;
+      syncButtons();
+      renderList();
     });
     group.appendChild(btn);
     return btn;
   });
-
-  function applyFilter(value){
-    const filtered = value === "all" ? lessons : lessons.filter(l => String(l.grade) === value);
-    host.innerHTML = lessonList(filtered);
-    buttons.forEach(function(btn){
-      const active = btn.dataset.grade === value;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
 
   panel.appendChild(group);
   if(oldFilterPanel){
@@ -74,4 +140,21 @@ initAppPage("lessons", {role:"guest"});
   } else {
     content.insertBefore(panel, host);
   }
+
+  // Nút "Xem tất cả bài học" trong trạng thái rỗng.
+  host.addEventListener("click", function(ev){
+    const resetBtn = ev.target.closest("[data-reset-lessons]");
+    if(!resetBtn) return;
+    activeGrade = "all";
+    if(searchBox) searchBox.value = "";
+    syncButtons();
+    renderList();
+  });
+
+  // Lọc theo ô tìm kiếm ở thanh trên cùng (gõ tới đâu lọc tới đó).
+  if(searchBox){
+    searchBox.addEventListener("input", renderList);
+  }
+
+  renderList();
 })();
