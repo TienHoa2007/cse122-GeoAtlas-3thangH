@@ -85,6 +85,55 @@ function loadStudentDashboardData(){
   };
 }
 
+// Tiến độ theo từng khối lớp 10/11/12: ưu tiên điểm quiz theo khối nếu có,
+// nếu chưa có thì tính theo số bài học khối đó bạn đã ghi chú.
+function studentGradeProgress(data){
+  const allLessons = (typeof lessons !== "undefined" && Array.isArray(lessons)) ? lessons : [];
+  const notes = (data && data.notes) || {};
+  const results = (data && data.quizResults) || [];
+  return [10, 11, 12].map(function(grade){
+    const gradeLessons = allLessons.filter(function(l){ return Number(l.grade) === grade; });
+    const noted = gradeLessons.filter(function(l){ return notes[l.title]; }).length;
+    const gradeResults = results.filter(function(r){ return Number(r.grade) === grade; });
+    const quizPct = averageQuizScore(gradeResults);
+    let pct = 0;
+    if(quizPct !== null){
+      pct = quizPct;
+    } else if(gradeLessons.length){
+      pct = (noted / gradeLessons.length) * 100;
+    }
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    const label = grade === 10 ? "Lớp 10 • Địa lí đại cương"
+      : grade === 11 ? "Lớp 11 • Địa lí thế giới"
+      : "Lớp 12 • Địa lí Việt Nam";
+    return { grade: grade, label: label, pct: pct, notedCount: noted, lessonCount: gradeLessons.length };
+  });
+}
+
+// Thẻ thống kê dùng helper stat() có sẵn trong main.js.
+function renderStudentStats(data){
+  const box = document.getElementById("studentStats");
+  if(!box) return;
+  const avgText = data.quizAverage === null ? "—" : data.quizAverage + "/100";
+  box.innerHTML =
+    stat("Vùng đã học", data.learnedCount, data.learnedCount ? "Tỉnh/thành đã khám phá" : "Chưa có vùng nào") +
+    stat("Ghi chú hải trình", data.notesCount + " bài", "Lưu trong sổ tay cá nhân") +
+    stat("Lượt quiz đã làm", data.quizCount, data.quizCount ? "Kết quả đã lưu" : "Chưa làm quiz nào") +
+    stat("Điểm quiz trung bình", avgText, data.quizAverage === null ? "Chưa có kết quả" : "Thang 100 điểm");
+}
+
+function renderStudentProgress(data){
+  const box = document.getElementById("studentProgress");
+  if(!box) return;
+  const rows = studentGradeProgress(data).map(function(item){
+    return `<div class="progress-row">
+      <div class="progress-info"><span>${escapeHTML(item.label)}</span><b>${item.pct}%</b></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${item.pct}" aria-label="${escapeHTML(item.label)}"><span style="width:${item.pct}%"></span></div>
+    </div>`;
+  }).join("");
+  box.innerHTML = panel("Tiến độ chinh phục 3 khối lớp", rows);
+}
+
 // Dựng khung dashboard học sinh, lời chào theo tên người dùng.
 function renderStudentDashboard(){
   document.title = "Bảng điều khiển học sinh | GeoAtlas";
@@ -110,6 +159,8 @@ function renderStudentDashboard(){
       </div>
     </div>
   `;
+  renderStudentStats(studentDashboardData);
+  renderStudentProgress(studentDashboardData);
 }
 
 // renderPage() của main.js vẽ sẵn dashboard chung; trang này dựng khung riêng của học sinh.
