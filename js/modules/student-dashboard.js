@@ -182,10 +182,14 @@ function renderStudentDashboard(){
   content.innerHTML = `
     <div class="welcome">
       <div>
+        <span class="tag">Học sinh</span>
         <h1>Xin chào ${escapeHTML(name)} 🧭</h1>
         <p>Hải trình học tập hôm nay của bạn đã sẵn sàng.</p>
       </div>
-      <span class="tag">Học sinh</span>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-ocean" onclick="navigate('maps')">🗺️ Mở Hải đồ &amp; Quả cầu</button>
+        <button type="button" class="btn" onclick="navigate('lessons')">📜 Tiếp tục chặng học →</button>
+      </div>
     </div>
     <div class="stats" id="studentStats"></div>
     <div class="dashboard-grid">

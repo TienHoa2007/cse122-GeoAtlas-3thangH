@@ -28,7 +28,15 @@
       <main class="main">
         <header class="topbar">
           <div class="topbar-left">
-            <button type="button" class="mobile-menu" aria-label="Mở menu" onclick="toggleSidebar()">☰</button>
+            <button
+              class="mobile-menu"
+              type="button"
+              aria-label="Mở menu điều hướng"
+              aria-controls="sidebar"
+              onclick="toggleSidebar()"
+            >
+              ☰
+            </button>
             <input
               id="searchBox"
               type="search"
@@ -54,7 +62,7 @@
       </main>
     </div>
 
-    <div class="modal" id="actionModal">
+    <div class="modal" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
       <div class="modal-box" id="actionModalBox">
         <button type="button" class="modal-close" aria-label="Đóng hộp thoại" onclick="closeModal('actionModal')">
           ✕
