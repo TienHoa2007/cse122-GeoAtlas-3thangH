@@ -35,14 +35,53 @@ function readStudentNotes(){
   return notes;
 }
 
+// Đọc kết quả quiz đã lưu của học sinh hiện tại (mảng hoặc object theo chặng).
+function readQuizResults(){
+  const raw = safeGet("geoatlas_quiz_results_" + studentUsername(), []);
+  let items = [];
+  if(Array.isArray(raw)) items = raw;
+  else if(raw && typeof raw === "object") items = Object.keys(raw).map(function(k){ return raw[k]; });
+  return items.filter(function(item){ return item && typeof item === "object"; });
+}
+
+// Mỗi kết quả lấy phần trăm điểm (0-100); hỗ trợ {score,total} hoặc {percent}.
+function quizResultPercent(item){
+  if(typeof item.percent === "number" && isFinite(item.percent)){
+    return Math.max(0, Math.min(100, item.percent));
+  }
+  const score = Number(item.score);
+  const total = Number(item.total);
+  if(!isFinite(score) || !isFinite(total) || total <= 0) return null;
+  return Math.max(0, Math.min(100, (score / total) * 100));
+}
+
+// Tính điểm quiz trung bình (thang 100) từ các kết quả đã lưu; chưa có thì null.
+function averageQuizScore(results){
+  const list = results || readQuizResults();
+  let sum = 0;
+  let count = 0;
+  list.forEach(function(item){
+    const pct = quizResultPercent(item);
+    if(pct === null) return;
+    sum += pct;
+    count++;
+  });
+  if(!count) return null;
+  return Math.round((sum / count) * 10) / 10;
+}
+
 function loadStudentDashboardData(){
   const learnedRegions = readLearnedRegions();
   const notes = readStudentNotes();
+  const quizResults = readQuizResults();
   return {
     learnedRegions: learnedRegions,
     learnedCount: learnedRegions.length,
     notes: notes,
-    notesCount: Object.keys(notes).length
+    notesCount: Object.keys(notes).length,
+    quizResults: quizResults,
+    quizCount: quizResults.length,
+    quizAverage: averageQuizScore(quizResults)
   };
 }
 
