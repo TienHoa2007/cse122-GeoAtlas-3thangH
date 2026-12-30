@@ -241,3 +241,109 @@ function applyStudentMapZoom(){
     applyStudentMapZoom();
   };
 })();
+
+// Tìm kiếm và lọc theo vùng cho bản đồ Việt Nam (SV-02, mục 36).
+let studentMapRegionFilter = "all";
+
+function studentMapUnitRegion(unit){
+  if(!unit) return "";
+  if(unit.region) return unit.region;
+  if(/đảo|Quần đảo/i.test(unit.type || "")) return "Biển đảo";
+  return "Khác";
+}
+
+function studentMapRegionOptions(){
+  const set = new Set();
+  const all = (typeof vnUnits !== "undefined" ? vnUnits : []).concat(typeof vnIslands !== "undefined" ? vnIslands : []);
+  all.forEach(u => set.add(studentMapUnitRegion(u)));
+  return ["all"].concat(Array.from(set).filter(Boolean));
+}
+
+function studentMapApplyRegionFilter(){
+  const host = document.getElementById("mapWorkspace");
+  if(!host) return;
+  const panel = host.querySelector(".panel");
+  if(!panel) return;
+
+  panel.querySelectorAll("path.vn-poly").forEach(path => {
+    const title = path.querySelector("title");
+    const name = title ? String(title.textContent).split(" (")[0].trim() : "";
+    const unit = (typeof vnUnits !== "undefined" ? vnUnits : []).find(u => u && u.name === name);
+    const region = unit ? studentMapUnitRegion(unit) : "";
+    const match = studentMapRegionFilter === "all" || region === studentMapRegionFilter;
+    path.style.opacity = match ? "" : "0.28";
+    path.style.filter = match ? "" : "grayscale(0.65)";
+  });
+  panel.querySelectorAll("g.vn-node").forEach(node => {
+    const text = node.textContent || "";
+    const island = (typeof vnIslands !== "undefined" ? vnIslands : []).find(i => text.indexOf(i.name) !== -1 || text.indexOf(i.name.replace("Quần đảo ", "QĐ. ")) !== -1);
+    const region = island ? "Biển đảo" : "";
+    const match = studentMapRegionFilter === "all" || region === studentMapRegionFilter;
+    node.style.opacity = match ? "" : "0.28";
+  });
+
+  const quickButtons = Array.from(panel.querySelectorAll('button[onclick^="selectVnUnit"]'));
+  quickButtons.forEach(btn => {
+    const m = String(btn.getAttribute("onclick") || "").match(/selectVnUnit\('([^']+)'\)/);
+    const unit = m ? studentVnUnitById(m[1]) : null;
+    const region = unit ? studentMapUnitRegion(unit) : "";
+    const match = studentMapRegionFilter === "all" || region === studentMapRegionFilter;
+    btn.style.display = match ? "" : "none";
+  });
+
+  const countDiv = Array.from(panel.querySelectorAll("div")).find(d => /Chọn nhanh/.test(d.textContent || ""));
+  if(countDiv){
+    const visible = quickButtons.filter(b => b.style.display !== "none").length;
+    countDiv.textContent = countDiv.textContent.replace(/Chọn nhanh \(\d+ địa danh\)/, "Chọn nhanh (" + visible + " địa danh)");
+  }
+}
+
+function enhanceStudentMapSearchFilter(){
+  const host = document.getElementById("mapWorkspace");
+  if(!host) return;
+  const panel = host.querySelector(".panel");
+  if(!panel) return;
+
+  panel.querySelectorAll(".panel-head .search").forEach(input => {
+    input.style.width = "";
+    input.classList.add("search");
+    if(!input.getAttribute("type")) input.setAttribute("type", "search");
+    if(!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Tìm tỉnh, thành phố, đảo");
+    if(!input.getAttribute("autocomplete")) input.setAttribute("autocomplete", "off");
+  });
+
+  const old = panel.querySelector(".student-map-region-filter");
+  if(old) old.remove();
+  const bar = document.createElement("div");
+  bar.className = "student-map-region-filter";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Lọc theo vùng");
+  bar.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--border, #ddd);";
+
+  studentMapRegionOptions().forEach(region => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip-btn" + (studentMapRegionFilter === region ? " active" : "");
+    btn.textContent = region === "all" ? "Tất cả vùng" : region;
+    btn.dataset.region = region;
+    btn.addEventListener("click", function(){
+      studentMapRegionFilter = region;
+      enhanceStudentMapSearchFilter();
+    });
+    bar.appendChild(btn);
+  });
+
+  const mapWorkspace = panel.querySelector(".map-workspace");
+  if(mapWorkspace) panel.insertBefore(bar, mapWorkspace);
+  else panel.appendChild(bar);
+
+  studentMapApplyRegionFilter();
+}
+
+(function enableStudentMapSearchFilter(){
+  const baseRender = window.renderVietnamMap;
+  window.renderVietnamMap = function(host){
+    if(typeof baseRender === "function") baseRender(host);
+    enhanceStudentMapSearchFilter();
+  };
+})();
