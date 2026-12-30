@@ -347,3 +347,109 @@ function enhanceStudentMapSearchFilter(){
     enhanceStudentMapSearchFilter();
   };
 })();
+
+/* Nối địa danh với bài học liên quan (SV-02, mục 37). */
+function studentMapLessonKeywords(unit){
+  const keys = [];
+  if(!unit) return keys;
+  const name = String(unit.name || "").replace(/^TP\.\s*/i, "").trim();
+  if(name) keys.push(name);
+  const region = unit.region || "";
+  if(region) keys.push(region);
+  const alias = {
+    "Đồng bằng sông Hồng": ["ĐB sông Hồng", "sông Hồng"],
+    "Trung du & MN Bắc Bộ": ["Trung du miền núi Bắc Bộ", "miền núi Bắc Bộ"],
+    "Bắc Trung Bộ": ["Bắc Trung Bộ"],
+    "Duyên hải Nam Trung Bộ": ["Duyên hải Nam Trung Bộ", "Nam Trung Bộ"],
+    "Tây Nguyên": ["Tây Nguyên"],
+    "Đông Nam Bộ": ["Đông Nam Bộ"],
+    "Đồng bằng sông Cửu Long": ["ĐB sông Cửu Long", "sông Cửu Long"]
+  };
+  if(alias[region]) keys.push.apply(keys, alias[region]);
+  if(/đảo/i.test(unit.type || "") || /Quần đảo/i.test(unit.type || "")){
+    keys.push(unit.name, "Hoàng Sa", "Trường Sa", "biển đảo", "Biển Đông");
+  }
+  if(unit.merged) keys.push(unit.merged);
+  return keys.filter(Boolean);
+}
+
+function studentMapRelatedLessons(unit){
+  if(!unit || typeof lessons === "undefined" || !Array.isArray(lessons)) return [];
+  const keys = studentMapLessonKeywords(unit).map(k => String(k).toLowerCase());
+  const out = [];
+  const seen = new Set();
+  lessons.forEach(function(l, i){
+    const text = [l.title, l.desc, l.topic, l.summary].filter(Boolean).join(" ").toLowerCase();
+    if(keys.some(function(k){ return k && text.indexOf(k) !== -1; })){
+      if(seen.has(i)) return;
+      seen.add(i);
+      out.push({l: l, i: i});
+    }
+  });
+  return out.slice(0, 4);
+}
+
+function injectStudentMapRelatedLessons(){
+  const host = document.getElementById("mapWorkspace");
+  if(!host) return;
+  const inner = host.querySelector(".map-workspace");
+  const col = inner ? inner.lastElementChild : null;
+  if(!col) return;
+  const old = host.querySelector(".student-map-related-lessons");
+  if(old) old.remove();
+  const selectedId = (typeof selectedVnId !== "undefined") ? selectedVnId : null;
+  const unit = studentVnUnitById(selectedId);
+  const related = studentMapRelatedLessons(unit);
+  const card = document.createElement("div");
+  card.className = "scroll-card student-map-related-lessons";
+  card.style.padding = "16px";
+  const title = document.createElement("div");
+  title.style.fontWeight = "700";
+  title.style.fontSize = "13px";
+  title.style.marginBottom = "10px";
+  title.style.color = "var(--wood)";
+  title.textContent = "📜 Bài học liên quan (" + related.length + "):";
+  card.appendChild(title);
+  if(!related.length){
+    const p = document.createElement("p");
+    p.style.color = "var(--muted)";
+    p.style.fontSize = "13px";
+    p.textContent = "Chưa tìm thấy bài học liên quan cho địa danh này.";
+    card.appendChild(p);
+  } else {
+    related.forEach(function(item){
+      const l = item.l;
+      const i = item.i;
+      const act = document.createElement("div");
+      act.className = "activity";
+      act.style.marginBottom = "8px";
+      const icon = document.createElement("div");
+      icon.className = "activity-icon";
+      icon.textContent = l.icon || "📖";
+      const body = document.createElement("div");
+      const p = document.createElement("p");
+      const b = document.createElement("b");
+      b.textContent = l.title;
+      p.appendChild(b);
+      const btn = document.createElement("button");
+      btn.className = "btn btn-small";
+      btn.type = "button";
+      btn.textContent = "Đọc bài →";
+      btn.addEventListener("click", function(){ if(typeof openLesson === "function") openLesson(i); });
+      body.appendChild(p);
+      body.appendChild(btn);
+      act.appendChild(icon);
+      act.appendChild(body);
+      card.appendChild(act);
+    });
+  }
+  col.appendChild(card);
+}
+
+(function enableStudentMapRelatedLessons(){
+  const baseRender = window.renderVietnamMap;
+  window.renderVietnamMap = function(host){
+    if(typeof baseRender === "function") baseRender(host);
+    injectStudentMapRelatedLessons();
+  };
+})();
