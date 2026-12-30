@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GeoAtlas | Hải trình Địa lí THPT</title>
+    <title>Bản đồ tương tác | GeoAtlas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +20,7 @@
         <div class="sidebar-label">HẢI TRÌNH KHÁM PHÁ</div>
         <div id="sidebarLinks"></div>
         <div class="side-bottom">
-          <button class="side-link" onclick="logout()">
+          <button type="button" class="side-link" onclick="logout()">
             ⚓ Rời tàu (Đăng xuất)
           </button>
         </div>
@@ -28,11 +28,22 @@
       <main class="main">
         <header class="topbar">
           <div class="topbar-left">
-            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+            <button
+              class="mobile-menu"
+              type="button"
+              aria-label="Mở menu điều hướng"
+              aria-controls="sidebar"
+              onclick="toggleSidebar()"
+            >
+              ☰
+            </button>
             <input
               id="searchBox"
+              type="search"
               class="search"
               placeholder="Tìm bài học, tỉnh thành, chủ đề..."
+              aria-label="Tìm bài học, tỉnh thành, chủ đề"
+              autocomplete="off"
               oninput="searchContent(this.value)"
             />
           </div>
@@ -51,9 +62,9 @@
       </main>
     </div>
 
-    <div class="modal" id="actionModal">
+    <div class="modal" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
       <div class="modal-box" id="actionModalBox">
-        <button class="modal-close" onclick="closeModal('actionModal')">
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại" onclick="closeModal('actionModal')">
           ✕
         </button>
         <div id="actionModalBody"></div>
