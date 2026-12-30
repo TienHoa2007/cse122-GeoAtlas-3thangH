@@ -97,6 +97,49 @@ function decorateGuestMap(){
     workspace.parentNode.insertBefore(buildGuestMapTabbar(), workspace);
   }
   syncGuestMapTabbar();
+  fitGuestMapFrame();
+
+  // maps.js tự vẽ lại #mapWorkspace khi chọn tỉnh, tìm kiếm hay đổi chuyên đề.
+  // Theo dõi để căn lại khung sau mỗi lần vẽ lại.
+  if(!workspace._guestMapObserved){
+    workspace._guestMapObserved = true;
+    const observer = new MutationObserver(fitGuestMapFrame);
+    observer.observe(workspace, {childList: true, subtree: true});
+  }
+}
+
+// Căn khung bản đồ trên màn hình nhỏ bằng class có sẵn trong style.css / responsive.css.
+function fitGuestMapFrame(){
+  const narrow = typeof window.matchMedia === "function"
+    ? window.matchMedia("(max-width: 680px)").matches
+    : window.innerWidth <= 680;
+
+  const tabs = document.getElementById("guestMapTabs");
+  if(tabs){
+    tabs.querySelectorAll("[data-guest-map-tab]").forEach(btn => {
+      btn.classList.toggle("btn-block", narrow);
+    });
+  }
+
+  const workspace = document.getElementById("mapWorkspace");
+  if(!workspace) return;
+
+  // Ô tìm kiếm trong maps.js có width inline 240px, đè lên .search của responsive.css.
+  // Bỏ width inline để class .search (160px trên màn hình nhỏ) có hiệu lực.
+  workspace.querySelectorAll(".panel-head .search").forEach(input => {
+    input.style.width = "";
+    input.classList.add("search");
+    if(!input.getAttribute("type")) input.setAttribute("type", "search");
+    if(!input.getAttribute("aria-label")) input.setAttribute("aria-label", "Tìm tỉnh, thành phố, đảo");
+    if(!input.getAttribute("autocomplete")) input.setAttribute("autocomplete", "off");
+  });
+}
+
+// Cập nhật căn khung khi đổi kích thước màn hình qua điểm ngắt 680px của responsive.css.
+if(typeof window.matchMedia === "function"){
+  const narrowQuery = window.matchMedia("(max-width: 680px)");
+  if(typeof narrowQuery.addEventListener === "function") narrowQuery.addEventListener("change", fitGuestMapFrame);
+  else if(typeof narrowQuery.addListener === "function") narrowQuery.addListener(fitGuestMapFrame);
 }
 
 // Chuyển tab rồi dựng lại phần khung của khách, vì renderPage() xoá nội dung cũ.

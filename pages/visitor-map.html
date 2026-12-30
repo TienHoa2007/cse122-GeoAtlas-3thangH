@@ -20,7 +20,7 @@
         <div class="sidebar-label">HẢI TRÌNH KHÁM PHÁ</div>
         <div id="sidebarLinks"></div>
         <div class="side-bottom">
-          <button class="side-link" onclick="logout()">
+          <button class="side-link" type="button" onclick="logout()">
             ⚓ Rời tàu (Đăng xuất)
           </button>
         </div>
@@ -28,10 +28,21 @@
       <main class="main">
         <header class="topbar">
           <div class="topbar-left">
-            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+            <button
+              class="mobile-menu"
+              type="button"
+              aria-label="Mở menu điều hướng"
+              aria-controls="sidebar"
+              onclick="toggleSidebar()"
+            >
+              ☰
+            </button>
             <input
               id="searchBox"
               class="search"
+              type="text"
+              aria-label="Tìm bài học, tỉnh thành, chủ đề"
+              autocomplete="off"
               placeholder="Tìm bài học, tỉnh thành, chủ đề..."
               oninput="searchContent(this.value)"
             />
@@ -53,7 +64,12 @@
 
     <div class="modal" id="actionModal">
       <div class="modal-box" id="actionModalBox">
-        <button class="modal-close" onclick="closeModal('actionModal')">
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Đóng hộp thoại"
+          onclick="closeModal('actionModal')"
+        >
           ✕
         </button>
         <div id="actionModalBody"></div>
