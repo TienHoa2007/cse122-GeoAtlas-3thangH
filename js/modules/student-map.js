@@ -149,3 +149,95 @@ function updateStudentSelectedHint(unit){
     updateStudentSelectedHint(unit);
   };
 })();
+
+// Phóng to / thu nhỏ và kéo bản đồ Việt Nam (SV-02, mục 35).
+let studentMapZoom = 1;
+let studentMapPan = {x: 0, y: 0};
+let studentMapDragging = false;
+let studentMapDragStart = null;
+let studentMapDidDrag = false;
+
+function studentMapClampZoom(z){
+  return Math.min(4, Math.max(0.6, z));
+}
+
+function applyStudentMapZoom(){
+  const host = document.getElementById("mapWorkspace");
+  if(!host) return;
+  const svg = host.querySelector("svg");
+  if(!svg) return;
+
+  svg.style.transform = "translate(" + studentMapPan.x + "px, " + studentMapPan.y + "px) scale(" + studentMapZoom + ")";
+  svg.style.transformOrigin = "center center";
+  svg.style.transition = studentMapDragging ? "none" : "transform 0.15s ease";
+
+  const stage = host.querySelector(".map-stage");
+  if(!stage) return;
+  if(stage.querySelector(".student-map-zoom-controls")) return;
+
+  if(getComputedStyle(stage).position === "static") stage.style.position = "relative";
+  const ctrl = document.createElement("div");
+  ctrl.className = "student-map-zoom-controls";
+  ctrl.style.cssText = "position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:5;";
+  ctrl.innerHTML = `
+    <button type="button" class="btn btn-small" data-zoom="in" aria-label="Phóng to bản đồ">+</button>
+    <button type="button" class="btn btn-small" data-zoom="out" aria-label="Thu nhỏ bản đồ">−</button>
+    <button type="button" class="btn btn-small" data-zoom="reset" aria-label="Đặt lại bản đồ">↺</button>
+  `;
+  stage.appendChild(ctrl);
+
+  ctrl.addEventListener("click", function(e){
+    const btn = e.target instanceof Element ? e.target.closest("[data-zoom]") : null;
+    if(!btn) return;
+    e.preventDefault();
+    const act = btn.dataset.zoom;
+    if(act === "in") studentMapZoom = studentMapClampZoom(studentMapZoom + 0.25);
+    else if(act === "out") studentMapZoom = studentMapClampZoom(studentMapZoom - 0.25);
+    else { studentMapZoom = 1; studentMapPan = {x: 0, y: 0}; }
+    applyStudentMapZoom();
+  });
+
+  svg.style.cursor = "grab";
+  svg.addEventListener("pointerdown", function(e){
+    if(e.button !== 0) return;
+    studentMapDragging = true;
+    studentMapDidDrag = false;
+    studentMapDragStart = {x: e.clientX, y: e.clientY, pan: {x: studentMapPan.x, y: studentMapPan.y}};
+    try { svg.setPointerCapture(e.pointerId); } catch(_) {}
+    svg.style.cursor = "grabbing";
+  });
+  svg.addEventListener("pointermove", function(e){
+    if(!studentMapDragging || !studentMapDragStart) return;
+    const dx = e.clientX - studentMapDragStart.x;
+    const dy = e.clientY - studentMapDragStart.y;
+    if(Math.abs(dx) > 4 || Math.abs(dy) > 4) studentMapDidDrag = true;
+    studentMapPan.x = studentMapDragStart.pan.x + dx;
+    studentMapPan.y = studentMapDragStart.pan.y + dy;
+    applyStudentMapZoom();
+  });
+  const endDrag = function(e){
+    if(!studentMapDragging) return;
+    studentMapDragging = false;
+    svg.style.cursor = "grab";
+    try { svg.releasePointerCapture(e.pointerId); } catch(_) {}
+    window.setTimeout(function(){ studentMapDidDrag = false; }, 0);
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+
+  // Chặn click chọn tỉnh khi vừa kéo xong bản đồ.
+  svg.addEventListener("click", function(e){
+    if(!studentMapDidDrag) return;
+    e.stopPropagation();
+    e.preventDefault();
+    studentMapDidDrag = false;
+  }, true);
+}
+
+(function enableStudentMapZoomPan(){
+  const baseRender = window.renderVietnamMap;
+  window.renderVietnamMap = function(host){
+    if(typeof baseRender === "function") baseRender(host);
+    applyStudentMapZoom();
+  };
+})();
