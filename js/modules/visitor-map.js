@@ -1,6 +1,30 @@
 /* K-05 Bản đồ 34 tỉnh/thành và quả cầu 3D cho khách */
 initAppPage("maps", {role:"guest", tab:"vn"});
 
+// Chế độ chỉ đọc cho khách: chỉ xem bản đồ, không ghi dữ liệu.
+window.GEOATLAS_GUEST_READ_ONLY = true;
+
+// Chặn các thao tác ghi dữ liệu khi khách xem bản đồ.
+(function guardGuestMapWrites(){
+  const GUEST_WRITE_MESSAGE = "Bản đồ công khai: cần đăng nhập để thay đổi dữ liệu.";
+  const WRITE_FUNCTIONS = [
+    "persistState", "saveUsers", "saveNote", "saveProfile", "register",
+    "submitCreateClass", "submitCreateLesson", "submitCreateQuestion", "submitCreateUser",
+    "confirmDeleteClass", "confirmDeleteUser", "sendAnnouncement"
+  ];
+  WRITE_FUNCTIONS.forEach(function(name){
+    if(typeof window[name] !== "function") return;
+    const original = window[name];
+    window[name] = function(){
+      if(window.GEOATLAS_GUEST_READ_ONLY){
+        if(typeof toast === "function") toast(GUEST_WRITE_MESSAGE);
+        return;
+      }
+      return original.apply(this, arguments);
+    };
+  });
+})();
+
 // Các chế độ xem bản đồ mà khách được phép chuyển.
 const GUEST_MAP_TABS = [
   {tab:"vn", label:"Bản đồ Việt Nam", title:"Bản đồ Việt Nam — 34 tỉnh/thành 🗺️",
@@ -65,7 +89,7 @@ function decorateGuestMap(){
     notice.id = "guestMapNotice";
     notice.className = "notice";
     notice.setAttribute("role", "note");
-    notice.textContent = "Bản đồ công khai dành cho khách. Bạn có thể xem thông tin của từng tỉnh/thành và các đảo, quần đảo.";
+    notice.textContent = "Bản đồ công khai dành cho khách. Bạn có thể xem thông tin của từng tỉnh/thành và các đảo, quần đảo. Thao tác lưu ghi chú, sửa hồ sơ hay quản lý dữ liệu cần đăng nhập.";
     workspace.parentNode.insertBefore(notice, workspace);
   }
 
