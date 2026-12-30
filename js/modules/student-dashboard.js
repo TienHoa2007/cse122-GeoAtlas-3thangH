@@ -110,6 +110,11 @@ function studentGradeProgress(data){
   });
 }
 
+// Học sinh đã có dữ liệu học tập (vùng đã học, ghi chú hoặc quiz) hay chưa.
+function studentHasData(data){
+  return !!(data && (data.learnedCount || data.notesCount || data.quizCount));
+}
+
 // Thẻ thống kê dùng helper stat() có sẵn trong main.js.
 function renderStudentStats(data){
   const box = document.getElementById("studentStats");
@@ -125,6 +130,15 @@ function renderStudentStats(data){
 function renderStudentProgress(data){
   const box = document.getElementById("studentProgress");
   if(!box) return;
+  if(!studentHasData(data)){
+    box.innerHTML = `<div class="panel state-box" role="status">
+      <div class="state-icon" aria-hidden="true">🧭</div>
+      <h2>Chưa có dữ liệu học tập</h2>
+      <p>Bạn chưa học vùng nào, chưa ghi chú bài học và chưa làm quiz. Hãy bắt đầu bằng bản đồ hoặc một bài học trong kho.</p>
+      <button type="button" class="btn btn-ocean btn-small" onclick="navigate('maps')">Mở bản đồ tương tác</button>
+    </div>`;
+    return;
+  }
   const rows = studentGradeProgress(data).map(function(item){
     return `<div class="progress-row">
       <div class="progress-info"><span>${escapeHTML(item.label)}</span><b>${item.pct}%</b></div>
