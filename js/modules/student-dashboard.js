@@ -134,6 +134,30 @@ function renderStudentProgress(data){
   box.innerHTML = panel("Tiến độ chinh phục 3 khối lớp", rows);
 }
 
+// Lối tắt nhanh tới bản đồ, bài học và quiz; dùng panel()/activity có sẵn.
+function renderStudentQuickActions(data){
+  const box = document.getElementById("studentQuickActions");
+  if(!box) return;
+  const learned = data && data.learnedCount ? data.learnedCount + " vùng đã học" : "Khám phá 34 tỉnh/thành";
+  const notes = data && data.notesCount ? data.notesCount + " bài đã ghi chú" : "Đọc 21 chuyên đề";
+  const quiz = data && data.quizCount ? "Đã làm " + data.quizCount + " lượt" : "Chưa làm câu nào";
+  const item = function(icon, title, note, page, label, cls){
+    return `<div class="activity">
+      <div class="activity-icon">${icon}</div>
+      <div>
+        <p>${escapeHTML(title)}</p>
+        <small>${escapeHTML(note)}</small>
+        <button type="button" class="btn btn-small ${cls}" onclick="navigate('${page}')">${escapeHTML(label)}</button>
+      </div>
+    </div>`;
+  };
+  const rows =
+    item("🗺️", "Bản đồ tương tác", learned, "maps", "Mở hải đồ", "btn-ocean") +
+    item("📜", "Kho bài học", notes, "lessons", "Xem bài học", "") +
+    item("🎯", "Quiz ôn tập", quiz, "practice", "Làm quiz", "btn-gold");
+  box.innerHTML = panel("Lối tắt nhanh", rows);
+}
+
 // Dựng khung dashboard học sinh, lời chào theo tên người dùng.
 function renderStudentDashboard(){
   document.title = "Bảng điều khiển học sinh | GeoAtlas";
@@ -161,6 +185,7 @@ function renderStudentDashboard(){
   `;
   renderStudentStats(studentDashboardData);
   renderStudentProgress(studentDashboardData);
+  renderStudentQuickActions(studentDashboardData);
 }
 
 // renderPage() của main.js vẽ sẵn dashboard chung; trang này dựng khung riêng của học sinh.
