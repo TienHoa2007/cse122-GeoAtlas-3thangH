@@ -109,3 +109,43 @@ function decorateStudentMap(){
 
   decorateStudentMap();
 })();
+
+// Học sinh chọn tỉnh/thành trên bản đồ để xem thông tin địa danh và ghi nhận tiến độ học.
+function studentMapUsername(){
+  return (currentUser && currentUser.username) || "guest";
+}
+
+function studentVnUnitById(id){
+  const units = (typeof vnUnits !== "undefined" && Array.isArray(vnUnits)) ? vnUnits : [];
+  const islands = (typeof vnIslands !== "undefined" && Array.isArray(vnIslands)) ? vnIslands : [];
+  const all = units.concat(islands);
+  return all.find(function(u){ return u && u.id === id; }) || null;
+}
+
+function markStudentLearnedRegion(unit){
+  if(!unit || !unit.name) return;
+  const key = "geoatlas_learned_" + studentMapUsername();
+  const raw = safeGet(key, []);
+  const list = Array.isArray(raw) ? raw : [];
+  if(list.indexOf(unit.name) === -1){
+    list.push(unit.name);
+    safeSet(key, list);
+  }
+}
+
+function updateStudentSelectedHint(unit){
+  const hint = document.getElementById("studentMapHint");
+  if(!hint || !unit) return;
+  hint.textContent = "Đang xem: " + unit.name + (unit.region ? " • " + unit.region : "") +
+    ". Bấm tỉnh/thành khác để xem thông tin chi tiết.";
+}
+
+(function enableStudentProvinceSelection(){
+  const baseSelect = window.selectVnUnit;
+  window.selectVnUnit = function(id){
+    if(typeof baseSelect === "function") baseSelect(id);
+    const unit = studentVnUnitById(id || (typeof selectedVnId !== "undefined" ? selectedVnId : null));
+    markStudentLearnedRegion(unit);
+    updateStudentSelectedHint(unit);
+  };
+})();
